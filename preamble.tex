@@ -1,6 +1,7 @@
 % =============================================================================
-% LockIn Assignment 3 Report - HCMUT Standard Preamble
-% Compatible with BOTH pdfLaTeX (T5/utf8) and Tectonic / XeLaTeX / LuaLaTeX
+% LockIn Assignment 3 Report - HCMUT CSE Academic Format (Monochrome)
+% Adapted from HCMUT CSE BTL / DACN standard layout.
+% Compatible with BOTH pdfLaTeX (vntex/T5) and Tectonic / XeLaTeX / LuaLaTeX.
 % =============================================================================
 
 \usepackage{iftex}
@@ -9,25 +10,30 @@
   \usepackage[T5]{fontenc}
   \usepackage[vietnamese]{babel}
   \IfFileExists{mathptmx.sty}{\usepackage{mathptmx}}{}
+  \newcommand{\coverfont}{}
 \else
   \usepackage{fontspec}
   \usepackage[vietnamese]{babel}
   \IfFontExistsTF{Times New Roman}{%
     \setmainfont{Times New Roman}%
   }{%
-    \setmainfont{texgyretermes-regular.otf}[
-      BoldFont=texgyretermes-bold.otf,
-      ItalicFont=texgyretermes-italic.otf,
-      BoldItalicFont=texgyretermes-bolditalic.otf
+    \setmainfont{texgyretermes}[
+      Extension=.otf,
+      UprightFont=*-regular,
+      BoldFont=*-bold,
+      ItalicFont=*-italic,
+      BoldItalicFont=*-bolditalic
     ]%
   }
   \IfFontExistsTF{Arial}{%
     \setsansfont{Arial}%
   }{%
-    \setsansfont{texgyreheros-regular.otf}[
-      BoldFont=texgyreheros-bold.otf,
-      ItalicFont=texgyreheros-italic.otf,
-      BoldItalicFont=texgyreheros-bolditalic.otf
+    \setsansfont{texgyreheros}[
+      Extension=.otf,
+      UprightFont=*-regular,
+      BoldFont=*-bold,
+      ItalicFont=*-italic,
+      BoldItalicFont=*-bolditalic
     ]%
   }
   \IfFontExistsTF{Consolas}{%
@@ -35,28 +41,43 @@
   }{%
     \setmonofont{lmmono10-regular.otf}[Scale=0.86]%
   }
+  % Cover page font matching HCMUT CSE sample cover
+  \newfontfamily\coverfont{lmroman10}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic,
+    Ligatures=TeX
+  ]
 \fi
 
-% Page geometry - Standard HCMUT BTL margins (A4, left 3cm for binding)
+% Page geometry - Standard HCMUT CSE margins (1 inch all around)
 \usepackage[
   a4paper,
-  left=3.0cm,
-  right=2.0cm,
-  top=2.5cm,
-  bottom=2.5cm,
-  headheight=15pt
+  left=25.4mm,
+  right=25.4mm,
+  top=25.4mm,
+  bottom=25.4mm,
+  headheight=40pt
 ]{geometry}
 
-% Core typography, spacing, and tables
+% Core typography, spacing, and float discipline
+\usepackage{etoolbox}
+\usepackage{indentfirst}
 \usepackage{setspace}
-\onehalfspacing
-\usepackage{parskip}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\setstretch{1.45}
+\widowpenalty=10000
+\clubpenalty=10000
 
-\usepackage{graphicx}
+\usepackage[final]{graphicx}
 \usepackage{float}
+\usepackage{caption}
 \usepackage{subcaption}
+\captionsetup[figure]{labelfont={small,bf},textfont={small,it},belowskip=5pt,aboveskip=8pt}
+\captionsetup[table]{labelfont={small,bf},textfont={small,it},belowskip=5pt,aboveskip=8pt}
+\usepackage[section]{placeins}
+
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -65,62 +86,81 @@
 \usepackage{enumitem}
 \setlist{nosep, leftmargin=1.5em}
 
-% Colors & Hyperlinks
-\usepackage[table]{xcolor}
-\definecolor{hcmutBlue}{HTML}{032B91}
-\definecolor{lockinBlue}{HTML}{0A5FC2}
-\definecolor{softBlue}{HTML}{E7F0FB}
-\definecolor{softGray}{HTML}{F5F5F7}
-\definecolor{todoBg}{HTML}{FFF8E6}
-\definecolor{todoBorder}{HTML}{D97706}
-\definecolor{todoInk}{HTML}{92400E}
-\definecolor{okGreen}{HTML}{1D7347}
+% Tighter leading inside tables (matching HCMUT monochrome style)
+\AtBeginEnvironment{table}{\setstretch{1.1}}
+\AtBeginEnvironment{longtable}{\setstretch{1.1}}
 
-\usepackage[
-  colorlinks=true,
-  linkcolor=hcmutBlue,
-  urlcolor=lockinBlue,
-  citecolor=hcmutBlue,
+% Monochrome palette + subtle callout colors for unfinished TODO markers
+\usepackage[table]{xcolor}
+\definecolor{hcmutBlue}{HTML}{1A1A1A}
+\definecolor{lockinBlue}{HTML}{1A1A1A}
+\definecolor{softBlue}{HTML}{EFEFEF}
+\definecolor{softGray}{HTML}{F7F7F7}
+\definecolor{todoBg}{HTML}{FFF8E6}
+\definecolor{todoBorder}{HTML}{B45309}
+\definecolor{todoInk}{HTML}{B91C1C}
+\definecolor{okGreen}{HTML}{1A1A1A}
+
+% Hyperlinks & clean URL wrapping
+\usepackage{xurl}
+\usepackage[unicode]{hyperref}
+\hypersetup{
+  hidelinks,
   bookmarks=true,
-  bookmarksnumbered=true
-]{hyperref}
+  bookmarksnumbered=true,
+  pdftitle={Bao cao Bai tap lon CO3043 - LockIn (Nhom L02_4everYung)},
+  pdfauthor={Ha Cao Duc Minh, Ngo Thanh Hung, Phan Huy Quang Minh, Huy Nguyen}
+}
 \urlstyle{same}
 
 % Diagrams & Cover border
 \usepackage{tikz}
 \usetikzlibrary{calc, positioning, arrows.meta, shapes.geometric, fit, backgrounds}
 
-% Headers & Footers
+% HCMUT CSE Official Header (with BK logo) & Footer
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{gray}ĐH Bách Khoa TP.HCM - CO3043 (Assignment 3)}
-\fancyhead[R]{\small\color{gray}LockIn - Nhóm L02\_4everYung}
-\fancyfoot[L]{\small\color{gray}Báo cáo Phát triển, Phát hành và Đánh giá Ứng dụng Di động}
-\fancyfoot[R]{\small\color{gray}Trang \thepage/\pageref{LastPage}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{%
+  \begin{tabular}{@{}rl@{}}
+    \begin{picture}(10,0)(0,8)
+      \includegraphics[width=8mm, height=8mm]{figures/hcmut-logo.jpg}
+    \end{picture} &
+    \begin{tabular}{@{}l@{}}
+      \small Đại học Quốc gia TP.HCM - Trường Đại học Bách Khoa\\
+      \small Khoa Khoa học và Kỹ thuật Máy tính
+    \end{tabular}
+  \end{tabular}%
+}
+\fancyfoot[L]{\footnotesize Bài tập lớn CO3043 - LockIn (Nhóm L02\_4everYung)}
+\fancyfoot[R]{\footnotesize Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
 
-% Section formatting
+% Clean monochrome section headings
 \usepackage{titlesec}
 \titleformat{\section}
-  {\Large\bfseries\color{hcmutBlue}}{\thesection.}{0.6em}{}[\titlerule]
+  {\Large\bfseries}{\thesection.}{0.6em}{}[\vspace{2pt}\titlerule]
 \titleformat{\subsection}
-  {\large\bfseries\color{lockinBlue}}{\thesubsection}{0.6em}{}
+  {\large\bfseries}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}
   {\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
 
 % Vietnamese captions & TOC titles
 \addto\captionsvietnamese{%
-  \renewcommand{\contentsname}{MỤC LỤC}%
-  \renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}%
-  \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh mục hình ảnh}%
+  \renewcommand{\listtablename}{Danh mục bảng biểu}%
   \renewcommand{\figurename}{Hình}%
   \renewcommand{\tablename}{Bảng}%
 }
 
-% Highlighted TODO placeholder macros for missing data
+% Helper margin environment for cover title
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1}\item[]}
+\let\endchangemargin=\endlist
+
+% Highlighted TODO placeholder macros for unfinished items (easy to spot & delete before submission)
 \sloppy
 \newcommand{\todoBox}[2][CẦN BỔ SUNG]{%
   \par\medskip
@@ -128,14 +168,14 @@
     \node[
       draw=todoBorder,
       fill=todoBg,
-      line width=0.9pt,
-      rounded corners=3pt,
+      line width=0.8pt,
+      rounded corners=2pt,
       inner sep=8pt,
       text width=\dimexpr\textwidth-18pt\relax,
       align=left
     ] {%
       {\bfseries\color{todoInk}[TODO - #1]:}\par\smallskip
-      {\small\color{black}#2}%
+      {\small\setstretch{1.15}\color{black}#2}%
     };
   \end{tikzpicture}
   \par\medskip

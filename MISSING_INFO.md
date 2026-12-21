@@ -5,10 +5,11 @@ Tất cả các vị trí bên dưới đều đã được đánh dấu bằng 
 -
 
 ## 1. Trang bìa (`sections/00-cover.tex`)
-- [x] **Logo Trường ĐH Bách Khoa (HCMUT):** Đã thêm `figures/hcmut-logo.jpg`.
+- [x] **Logo Trường ĐH Bách Khoa (HCMUT):** Đã thêm `figures/hcmut-logo.jpg` (hiển thị cả trên trang bìa và đầu mỗi trang theo chuẩn Khoa KH&KTMT).
+- [x] **Họ tên & MSSV của 3 thành viên** đã điền chính xác: Hà Cao Đức Minh (`2312059`), Ngô Thanh Hùng (`2311289`), Phan Huy Quang Minh (`2312105`).
 - [ ] **Tên Giảng viên hướng dẫn.**
-- [ ] **Học kỳ / Năm học** chính xác (hiện để mẫu `HK261 / Năm học 2026-2027`).
-- [ ] **MSSV** của cả 4 thành viên (Đức Minh, Hùng, Minh Phan, Huy Nguyễn).
+- [ ] **Học kỳ / Năm học** chính xác (hiện để mẫu `HK261 (2026-2027)`).
+- [ ] **Họ tên đầy đủ & MSSV** của bạn **Huy Nguyễn**.
 
 ## 2. Trải nghiệm người dùng (`sections/03-ux-implementation.tex`)
 - [x] **Ảnh chụp màn hình thật từ APK `v1.0.0` trên điện thoại Android:** Đã cắt status bar/navigation bar, che email cá nhân, thay nền wallpaper thông báo và chèn 8 ảnh thật vào Hình 2 & Hình 3.

@@ -1,73 +1,64 @@
 \begin{titlepage}
 \thispagestyle{empty}
+\coverfont
+\setstretch{1.15}
 
-% Khung viền đôi chuẩn bìa BTL ĐH Bách Khoa TP.HCM (HCMUT)
+% Khung viền đôi đen chuẩn mẫu bìa Khoa KH&KTMT - ĐH Bách Khoa TP.HCM
 \begin{tikzpicture}[remember picture, overlay]
-  \draw[line width=2pt, color=hcmutBlue]
-    ($(current page.north west)+(1.8cm,-1.8cm)$)
+  \draw[black, line width=0.6pt]
+    ([xshift=1.5cm, yshift=-1.5cm]current page.north west)
     rectangle
-    ($(current page.south east)+(-1.5cm,1.8cm)$);
-  \draw[line width=0.6pt, color=hcmutBlue]
-    ($(current page.north west)+(2.0cm,-2.0cm)$)
+    ([xshift=-1.5cm, yshift=1.5cm]current page.south east);
+  \draw[black, line width=3pt]
+    ([xshift=1.62cm, yshift=-1.62cm]current page.north west)
     rectangle
-    ($(current page.south east)+(-1.7cm,2.0cm)$);
+    ([xshift=-1.62cm, yshift=1.62cm]current page.south east);
 \end{tikzpicture}
 
 \begin{center}
-  {\fontsize{13}{15}\selectfont \textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}}\\[2pt]
-  {\fontsize{14}{16}\selectfont \textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}}\\[2pt]
-  {\fontsize{13}{15}\selectfont \textbf{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}\\[0.5cm]
+  {\large\bfseries
+    ĐẠI HỌC QUỐC GIA TP.HCM\\
+    TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+    KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
 
-  % Logo Trường ĐH Bách Khoa TP.HCM
-  \includegraphics[height=2.6cm]{figures/hcmut-logo.jpg}\\[0.5cm]
+  \vspace{0.5cm}
+  \includegraphics[width=3.1cm]{figures/hcmut-logo.jpg}\par
 
-  {\fontsize{13}{16}\selectfont \textbf{BÁO CÁO BÀI TẬP LỚN - ASSIGNMENT 3}}\\[2pt]
-  {\fontsize{12}{15}\selectfont \textbf{MÔN: PHÁT TRIỂN ỨNG DỤNG TRÊN THIẾT BỊ DI ĐỘNG (CO3043)}}\\[0.4cm]
+  \vspace{0.6cm}
+  {\large\bfseries
+    BÁO CÁO BÀI TẬP LỚN\\[0.15cm]
+    ASSIGNMENT 3\par}
 
-  \rule{0.85\textwidth}{0.8pt}\\[0.35cm]
-  {\fontsize{16}{21}\selectfont \bfseries\color{hcmutBlue}
-    PHÁT TRIỂN, PHÁT HÀNH VÀ ĐÁNH GIÁ ỨNG DỤNG DI ĐỘNG}\\[0.2cm]
-  {\fontsize{14}{19}\selectfont \bfseries\color{lockinBlue}
-    LOCKIN - ỨNG DỤNG HẸN CÙNG HỌC CHO SINH VIÊN (v1.0.0)}\\[0.35cm]
-  \rule{0.85\textwidth}{0.8pt}\\[0.5cm]
-\end{center}
+  \vspace{0.5cm}
+  \begin{changemargin}{0.8cm}{0.8cm}
+    \begin{center}
+      {\Large\bfseries
+        PHÁT TRIỂN, PHÁT HÀNH VÀ ĐÁNH GIÁ\\
+        ỨNG DỤNG DI ĐỘNG LOCKIN (v1.0.0)\par}
+    \end{center}
+  \end{changemargin}
 
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.22}
-\begin{tabular}{@{}r l@{}}
-  \textbf{Giảng viên hướng dẫn:} & \todoInline{Điền tên Giảng viên hướng dẫn} \\
-  \textbf{Lớp / Nhóm:}           & \textbf{L02 - Nhóm L02\_4everYung} \\
-  \textbf{Phiên bản phát hành:}  & \textbf{Android APK v1.0.0} (API Level 33+) \\
-  \textbf{Học kỳ:}               & \todoInline{HK261 / Năm học 2026-2027} \\
-\end{tabular}
-\end{center}
+  \vspace{0.5cm}
+  {\normalsize\bfseries
+    MÔN HỌC: PHÁT TRIỂN ỨNG DỤNG TRÊN THIẾT BỊ DI ĐỘNG (CO3043)\par}
 
-\vspace{0.35cm}
+  \vspace{0.9cm}
 
-\begin{center}
-\textbf{\small DANH SÁCH THÀNH VIÊN NHÓM}\\[0.2cm]
-\footnotesize
-\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{0.94\textwidth}{|c|l|c|L|}
-  \hline
-  \rowcolor{softBlue}
-  \textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{GitHub \& Vai trò chính} \\
-  \hline
-  1 & Đức Minh   & \todoInline{MSSV} & \texttt{@DucMinh2211} - Team Lead, Nghiên cứu, Đánh giá \& Điều phối \\
-  \hline
-  2 & Hùng       & \todoInline{MSSV} & \texttt{@Hungg101} - UI/UX Figma, Mobile App (Lockin-FE), Release APK \\
-  \hline
-  3 & Minh Phan  & \todoInline{MSSV} & \texttt{@minhphan-hcmut} - Backend API, DB, CI/CD, Sentry, GitHub Org \\
-  \hline
-  4 & Huy Nguyễn & \todoInline{MSSV} & \texttt{@huynguyen1234567890} - Phân tích dữ liệu, Đánh giá \& Báo cáo \\
-  \hline
-\end{tabularx}
-\end{center}
+  {\normalsize\bfseries
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{@{}l@{\hspace{0.7cm}}l@{\hspace{1.2cm}}r@{}}
+    GVHD:    & \todoInline{Điền tên Giảng viên hướng dẫn} & \\
+    LỚP:     & L02 - Nhóm L02\_4everYung & \\
+    HỌC KỲ:  & \todoInline{HK261 (2026-2027)} & \\
+             & \multicolumn{2}{c}{\normalfont - o0o -} \\
+    SVTH 1:  & Hà Cao Đức Minh     & 2312059 \\
+    SVTH 2:  & Ngô Thanh Hùng      & 2311289 \\
+    SVTH 3:  & Phan Huy Quang Minh & 2312105 \\
+    SVTH 4:  & Huy Nguyễn          & \todoInline{MSSV} \\
+  \end{tabular}\par}
 
-\vfill
-
-\begin{center}
-  {\fontsize{12}{15}\selectfont \textbf{THÀNH PHỐ HỒ CHÍ MINH, THÁNG 12 NĂM 2026}}
+  \vfill
+  {\normalsize TP. HỒ CHÍ MINH, 12/2026\par}
+  \vspace{5mm}
 \end{center}
 \end{titlepage}
