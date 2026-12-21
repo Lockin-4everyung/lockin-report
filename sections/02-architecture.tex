@@ -1,0 +1,122 @@
+\section{Kiến trúc hệ thống và Triển khai kỹ thuật}
+\label{sec:architecture}
+
+\subsection{Sơ đồ kiến trúc tổng thể thực tế}
+
+Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client--Server tách biệt hoàn toàn}: ứng dụng di động Android (\texttt{Lockin-FE}) giao tiếp qua HTTPS/JSON với REST API tự phát triển (\texttt{lockin-backend}) triển khai trên Render (Singapore), lưu trữ trên Supabase PostgreSQL 17, gửi email giao dịch qua Mailjet HTTPS API v3.1 và giám sát lỗi tập trung qua Sentry. Hình~\ref{fig:system-arch} minh họa kiến trúc thực tế đang chạy trên môi trường production.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.0cm and 1.2cm,
+  box/.style={rectangle, draw=lockinBlue, fill=softBlue, rounded corners=4pt, text width=3.9cm, align=center, font=\small, inner sep=6pt, line width=0.8pt},
+  bebox/.style={rectangle, draw=hcmutBlue, fill=white, rounded corners=4pt, text width=5.6cm, align=center, font=\small, inner sep=6pt, line width=0.8pt},
+  ext/.style={rectangle, draw=gray!80, fill=softGray, rounded corners=4pt, text width=3.8cm, align=center, font=\small, inner sep=6pt, line width=0.7pt},
+  arr/.style={-{Stealth[length=2.5mm]}, line width=0.85pt, draw=hcmutBlue}
+]
+  % Mobile client
+  \node[box, text width=6.2cm] (client) {\textbf{Android 13+ APK (\texttt{Lockin-FE})}\\Expo SDK 58 · React Native 0.88 · TypeScript\\TanStack Query · SecureStore · Notifications};
+
+  % Backend container
+  \node[bebox, below=1.2cm of client] (pipeline) {\textbf{HTTP Pipeline (NestJS 11)}\\Helmet · CORS · Throttler · \texttt{X-Server-Time} · \texttt{ETag} · AuthGuard};
+  \node[bebox, below=0.6cm of pipeline] (modules) {\textbf{Domain Modules \& CQRS}\\Auth · Users · Commitments · Schedule · Invitations · Participation};
+  \node[bebox, below=0.6cm of modules] (infra) {\textbf{Reliability Layer}\\Idempotency (\texttt{pg\_advisory\_xact\_lock}) · Mail Outbox (\texttt{SKIP LOCKED})};
+
+  \begin{scope}[on background layer]
+    \node[draw=hcmutBlue, dashed, fill=softBlue!35, rounded corners=6pt, inner sep=10pt, fit=(pipeline)(modules)(infra), label={[font=\footnotesize\bfseries, color=hcmutBlue]above left:Render Web Service (Singapore)}] (render) {};
+  \end{scope}
+
+  % External services
+  \node[ext, below left=1.2cm and -1.6cm of infra] (db) {\textbf{Supabase PostgreSQL 17}\\Prisma 6 · Session Pooler\\(IPv4 :5432)};
+  \node[ext, below right=1.2cm and -1.6cm of infra] (mail) {\textbf{Mailjet Send API v3.1}\\HTTPS :443\\(OTP \& Email lời mời)};
+  \node[ext, right=1.0cm of pipeline, text width=3.4cm] (sentry) {\textbf{Sentry}\\Error Monitoring \&\\Tracing (20\% sample)};
+  \node[ext, right=1.0cm of infra, text width=3.4cm] (cron) {\textbf{Cron-job.org}\\Keep-Alive (10p)\\\texttt{GET /health/live}};
+
+  % Arrows
+  \draw[arr] (client) -- node[right, font=\footnotesize] {HTTPS/JSON + Bearer JWT + \texttt{Idempotency-Key}} (pipeline);
+  \draw[arr] (pipeline) -- (modules);
+  \draw[arr] (modules) -- (infra);
+  \draw[arr] (infra) -- node[left, font=\footnotesize] {SQL / Tx} (db);
+  \draw[arr] (infra) -- node[right, font=\footnotesize] {HTTPS :443} (mail);
+  \draw[arr] (pipeline.east) -- (sentry.west);
+  \draw[arr] (cron.west) -- (infra.east);
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể thực tế của hệ thống LockIn v1.0.0 trên môi trường production}
+\label{fig:system-arch}
+\end{figure}
+
+\subsection{Kiến trúc ứng dụng di động (\texttt{Lockin-FE})}
+
+Ứng dụng di động được tổ chức theo cấu trúc \textbf{Feature-based Architecture} kết hợp \textbf{File-based Routing (Expo Router)}, tách bạch rõ giữa tầng điều hướng (\texttt{app/}), tầng nghiệp vụ theo tính năng (\texttt{src/features/}) và tầng hạ tầng dùng chung (\texttt{src/shared/}):
+
+\begin{itemize}
+  \item \textbf{Điều hướng (\texttt{app/}):} Gồm nhánh xác thực (\texttt{(auth)/login.tsx}), 3 tab chính (\texttt{(tabs)/index.tsx} — Lịch, \texttt{lich-su.tsx} — Lịch sử, \texttt{ho-so.tsx} — Hồ sơ), màn hình chi tiết buổi học (\texttt{commitments/[id].tsx}) và deep link nhận lời mời (\texttt{invite/[token].tsx}).
+  \item \textbf{Tầng tính năng (\texttt{src/features/}):} Chia độc lập thành 7 module (\texttt{auth}, \texttt{schedule}, \texttt{commitments}, \texttt{invitations}, \texttt{reminders}, \texttt{history}, \texttt{profile/users}), mỗi module gom riêng repository gọi API, domain logic thuần (dễ unit test) và UI components.
+  \item \textbf{Luồng dữ liệu, Quản lý trạng thái \& Lưu trữ cục bộ:}
+  \begin{itemize}
+    \item \emph{Server State:} Quản lý bằng \textbf{TanStack React Query v5} (caching, invalidation sau mutation, pull-to-refresh). Kiểu dữ liệu API được sinh tự động từ đặc tả OpenAPI production bằng \texttt{openapi-typescript} (\texttt{src/shared/api/schema.d.ts}), đảm bảo đồng bộ tuyệt đối giữa FE và BE.
+    \item \emph{Auth \& Persistence:} Token phiên (\texttt{accessToken}, \texttt{refreshToken}) được lưu mã hóa trong \textbf{Expo SecureStore} (\texttt{src/shared/storage/session.ts}); lời mời đang chờ xử lý qua luồng đăng nhập lưu trong \texttt{pendingInvite.ts}; cài đặt nhắc giờ lưu bằng \textbf{AsyncStorage}.
+    \item \emph{Network \& Retry:} Mọi yêu cầu ghi (mutation) đính kèm \texttt{Idempotency-Key} (\texttt{expo-crypto}) để tránh trùng lặp khi mạng yếu; \texttt{@react-native-community/netinfo} hiển thị banner offline và giữ nguyên dữ liệu đã tải.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Kiến trúc Backend (\texttt{lockin-backend}), Cơ sở dữ liệu và Dịch vụ tích hợp}
+
+Backend được xây dựng bằng \textbf{NestJS 11 + TypeScript 5.9 + Prisma 6 ORM} trên nền \textbf{PostgreSQL 17 (Supabase)}:
+\begin{itemize}
+  \item \textbf{Thiết kế phân tầng \& CQRS nhẹ:} Tách rõ luồng ghi (\texttt{CommitmentsRepository}, \texttt{InvitationsService}, \texttt{ParticipationService}) và luồng đọc (\texttt{ScheduleQueryService} hỗ trợ cursor pagination và \texttt{ETag} / \texttt{304 Not Modified} giúp giảm băng thông di động).
+  \item \textbf{Transactional Mail Outbox:} Mọi email OTP và email mời học được ghi vào bảng \texttt{mail\_outbox} trong \emph{cùng transaction cơ sở dữ liệu} với thao tác nghiệp vụ, sau đó worker đọc bằng \texttt{FOR UPDATE SKIP LOCKED}, thử lại tối đa 5 lần (exponential backoff) và gửi qua \texttt{MailjetHttpMailTransport} (HTTPS cổng 443).
+  \item \textbf{Bảo mật \& Quyền truy cập:} OTP 6 số băm HMAC-SHA256 (tối đa 5 lần nhập sai, hạn 10 phút, giới hạn 5 yêu cầu / 15 phút bằng advisory lock); Refresh Token xoay vòng kèm phát hiện tái sử dụng cả dòng token (\emph{Token Family Reuse Detection}); token lời mời được ẩn thành \texttt{[REDACTED]} trước khi ghi log hoặc gửi lên Sentry.
+\end{itemize}
+
+\subsection{Công nghệ sử dụng và Lý giải các quyết định kỹ thuật}
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp ngăn xếp công nghệ (Tech Stack) của LockIn v1.0.0}
+\label{tab:tech-stack}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|p{2.3cm}|p{4.3cm}|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Tầng} & \textbf{Công nghệ / Thư viện} & \textbf{Vai trò trong hệ thống} \\
+\hline
+Mobile App & Expo SDK 58, React Native 0.88, TypeScript 5.9 & Phát triển ứng dụng Android bản release APK (CNG prebuild + Gradle). \\
+\hline
+State \& API (FE) & Expo Router, TanStack Query v5, \texttt{openapi-typescript} & Điều hướng, cache dữ liệu server, sinh type tự động từ Swagger JSON. \\
+\hline
+Mobile Native & SecureStore, AsyncStorage, Notifications, NetInfo & Lưu token an toàn, nhắc trước 10 phút, nhận diện trạng thái mạng. \\
+\hline
+Backend API & NestJS 11, Prisma 6, Swagger/OpenAPI, Helmet, Throttler & REST API phân module, validation DTO, tài liệu API tự động, chống lạm dụng. \\
+\hline
+Database \& Mail & Supabase PostgreSQL 17, Mailjet Send API v3.1 & Lưu trữ quan hệ, khóa giao dịch, gửi email OTP \& lời mời qua HTTPS :443. \\
+\hline
+Monitoring \& CI & Sentry (\texttt{@sentry/node}), GitHub Actions, Render, Jest & Giám sát lỗi 5xx/latency, tự động lint/build/test/deploy. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Các quyết định kỹ thuật trọng yếu và lý do lựa chọn}
+\label{tab:tech-decisions}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{2.9cm}|L|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Quyết định} & \textbf{Giải pháp triển khai} & \textbf{Lý do phù hợp với LockIn} \\
+\hline
+Chuyển từ Supabase RPC sang NestJS 11 & Tự viết REST API + Prisma 6 thay vì gọi trực tiếp Supabase Auth/RPC. & Kiểm soát trọn vẹn transaction, \texttt{Idempotency-Key}, khóa lạc quan/bi quan, gửi email ra ngoài không bị giới hạn SMTP nội bộ, đạt 93.19\% unit coverage. \\
+\hline
+Đăng nhập Email OTP không mật khẩu & Mã 6 số HMAC-SHA256 + JWT 15p + Refresh Token xoay vòng 30 ngày. & Giảm tối đa ma sát khi mời bạn mới (không cần nhớ mật khẩu hay đồng bộ danh bạ) nhưng vẫn chống đánh cắp phiên. \\
+\hline
+Đồng hồ phía máy chủ (\texttt{X-Server-Time}) & Mọi mốc mở điểm danh, đúng giờ/trễ và khóa chỉnh sửa tính theo giờ server. & Tránh gian lận hoặc sai lệch do đồng hồ máy người dùng chạy sai múi giờ; đồng bộ đếm ngược nhất quán giữa các bạn. \\
+\hline
+Transactional Outbox + Strategy Pattern & Ghi email cùng DB transaction; tách giao diện \texttt{MailTransport}. & Không mất email khi lỗi tạm thời; giúp chuyển nhanh từ SMTP sang Mailjet HTTPS :443 mà không sửa logic nghiệp vụ. \\
+\hline
+Sinh type OpenAPI cho Mobile & Chạy \texttt{npm run gen:api} từ \texttt{/api/docs-json}. & Loại bỏ lỗi lệch contract giữa FE và BE trong giai đoạn tích hợp nước rút. \\
+\hline
+\end{tabularx}
+\end{table}

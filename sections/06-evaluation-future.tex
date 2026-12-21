@@ -1,0 +1,95 @@
+\section{Phát hành, Đánh giá sản phẩm và Định hướng cải tiến}
+
+\subsection{Phân phối sản phẩm và Truyền thông (Section 4.1)}
+
+Để người dùng có thể tự tìm hiểu, cài đặt và phản hồi độc lập, nhóm đã hoàn thiện bộ tài liệu phát hành cho bản \textbf{v1.0.0}:
+\begin{itemize}
+  \item \textbf{Trang đích sản phẩm (Landing Page):} Cập nhật tại \url{https://lockin-4everyung.github.io/lockin-landing-page/} với mô tả sản phẩm, giá trị cốt lõi, ảnh màn hình ứng dụng, nút tải trực tiếp \texttt{LockIn.apk (v1.0.0)}, hướng dẫn cài đặt 4 bước cho Android 13+ và kênh gửi phản hồi (Google Form + GitHub Issues).
+  \item \textbf{Poster giới thiệu sản phẩm khổ A0 (PDF):} Thiết kế đúng chuẩn khổ ISO A0 (\texttt{841mm $\times$ 1189mm}), tập trung truyền tải vấn đề, lợi ích, 4 bước trải nghiệm chính và 2 mã QR quét trực tiếp tới trang tải APK và Landing Page.
+  \item \textbf{Kênh phân phối APK:} Phát hành công khai trên \href{https://github.com/Lockin-4everyung/Lockin-FE/releases/tag/v1.0.0}{GitHub Releases v1.0.0}.
+\end{itemize}
+
+\subsection{Kiểm thử người dùng và Thu thập phản hồi (Section 4.2 \& 4.5)}
+
+Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 người dùng ngoài nhóm} (sinh viên sử dụng Android 13+), yêu cầu người tham gia trực tiếp cài đặt \texttt{LockIn.apk} và thực hiện 6 nhiệm vụ đại diện (\texttt{T1}: Cài đặt \& đăng nhập OTP; \texttt{T2}: Tạo buổi \& mời bạn; \texttt{T3}: Nhận lời mời; \texttt{T4}: Điểm danh; \texttt{T5}: Báo kết quả \& xem Lịch sử; \texttt{T6}: Bật nhắc giờ \& Hồ sơ), sau đó điền phiếu khảo sát ẩn danh qua Google Form và phỏng vấn nhanh 3--5 phút.
+
+\todoBox[KẾT QUẢ USER TESTING THỰC TẾ ($\ge$ 5 NGƯỜI NGOÀI NHÓM)]{%
+  Sau khi hoàn tất kiểm thử với $\ge$ 5 người tham gia (\texttt{P01..P05+}), điền các số liệu thực tế từ Google Form và Google Sheet \texttt{03-observation-and-results-log} vào bảng dưới đây và chèn 1--2 ảnh bằng chứng ẩn danh (đã che email/thông tin cá nhân):
+  \begin{itemize}
+    \item Số lượng người tham gia thực tế ($N \ge 5$), khoảng thời gian test và thiết bị Android sử dụng.
+    \item Tỷ lệ hoàn thành từng nhiệm vụ \texttt{T1--T6} (\texttt{Pass / Pass assisted / Fail}).
+    \item Điểm trung bình thang 1--5 cho: \textbf{Usability}, \textbf{Reliability}, \textbf{Performance}, \textbf{Usefulness}, \textbf{Satisfaction}.
+    \item Tóm tắt các lỗi/khó khăn quan sát được và đề xuất hàng đầu từ người dùng.
+  \end{itemize}%
+}
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp kết quả kiểm thử người dùng thực tế (mẫu điền sau khi test)}
+\label{tab:user-testing-summary}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|c|p{2.6cm}|c|c|c|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Mã} & \textbf{Thiết bị} & \textbf{Đạt} & \textbf{Usab.} & \textbf{Usef.} & \textbf{Ghi chú / Khó khăn chính} \\
+\hline
+P01 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
+\hline
+P02 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
+\hline
+P03 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
+\hline
+P04 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
+\hline
+P05 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Giám sát ứng dụng và Phân tích chỉ số sử dụng (Section 4.3)}
+
+Nhóm lựa chọn kết hợp \textbf{Sentry (\texttt{@sentry/node})} cùng \textbf{truy vấn tổng hợp ẩn danh từ PostgreSQL} (\texttt{lockin-backend/docs/usage-metrics-queries.sql}) để bao phủ đồng thời hai khía cạnh bắt buộc:
+
+\begin{table}[H]
+\centering
+\caption{Bộ chỉ số giám sát kỹ thuật và tương tác người dùng đã lựa chọn}
+\label{tab:monitoring-metrics}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{|l|L|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Mục tiêu đánh giá} & \textbf{Chỉ số \& Nguồn dữ liệu} & \textbf{Lý do lựa chọn} \\
+\hline
+Độ tin cậy \& Hiệu năng kỹ thuật & Số lỗi 5xx chưa xử lý, tỷ lệ lỗi API, độ trễ phản hồi (p50/p95) từ \textbf{Sentry}; tỷ lệ gửi email thành công từ \texttt{mail\_outbox} (Query \#6). & Xác minh độ ổn định của backend Render và độ tin cậy của luồng email OTP/lời mời trong điều kiện sử dụng thật. \\
+\hline
+Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), tỷ lệ nhận lời RSVP (Query \#2), tỷ lệ điểm danh \texttt{on\_time / late} (Query \#3), tỷ lệ tự báo kết quả (Query \#4), người dùng quay lại $\ge 2$ buổi (Query \#5). & Đo lường trực tiếp xem workflow cam kết có giảm tỷ lệ bỏ ngang và giúp người dùng hoàn tất vòng đời buổi học hay không. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\todoBox[SỐ LIỆU MONITORING THỰC TẾ \& PHÂN TÍCH (SENTRY + SQL)]{%
+  Sau khi kết thúc đợt test $\ge$ 5 người, chạy \texttt{lockin-backend/docs/usage-metrics-queries.sql} trên DB production và chụp ảnh dashboard Sentry, sau đó điền vào đây:
+  \begin{enumerate}
+    \item \textbf{Số liệu kỹ thuật (Sentry \& Outbox):} Tổng số request, số lỗi 5xx, độ trễ p50/p95 (ms), tỷ lệ gửi email Mailjet thành công (\%). Chèn ảnh chụp dashboard Sentry.
+    \item \textbf{Số liệu tương tác (SQL Queries \#1--\#6):} Tổng số tài khoản test, số buổi học tạo mới, tỷ lệ RSVP (\%), tỷ lệ điểm danh đúng giờ/trễ (\%), tỷ lệ tự báo kết quả (\%).
+    \item \textbf{Diễn giải \& Hạn chế:} Giải thích nguyên nhân các điểm rơi (drop-off), độ trễ cold-start nếu có, và thừa nhận giới hạn cỡ mẫu nhỏ / thời gian pilot ngắn.
+  \end{enumerate}%
+}
+
+\subsection{Đánh giá hiệu quả, Cải tiến sau kiểm thử và Lộ trình tương lai (Section 4.4)}
+
+\todoBox[CẢI TIẾN THỰC TẾ SAU ĐÁNH GIÁ (\texttt{v1.0.1}) \& GITHUB ISSUES]{%
+  Theo yêu cầu Mục 4.4, nhóm cần hoàn thiện 2 nội dung dựa trên bằng chứng từ Mục 6.2 và 6.3:
+  \begin{enumerate}
+    \item \textbf{Ít nhất 1 cải tiến đã triển khai và kiểm chứng:} Mô tả vấn đề cụ thể người dùng gặp phải $\rightarrow$ giải pháp đã sửa (dẫn link GitHub Issue, Commit/PR và phiên bản \texttt{v1.0.1} nếu có) $\rightarrow$ kết quả xác minh lại.
+    \item \textbf{Các vấn đề tồn đọng đã ghi nhận trên GitHub Issues:} Liệt kê link các Issue đã tạo trên \texttt{Lockin-FE} / \texttt{lockin-backend} kèm hướng xử lý đề xuất.
+  \end{enumerate}%
+}
+
+\textbf{Ưu tiên phát triển cho các phiên bản tiếp theo:}
+\begin{enumerate}
+  \item \textbf{Ưu tiên cao (Ngắn hạn):} Bổ sung thông báo đẩy từ xa (FCM) cho lời mời mới \& thay đổi lịch; thêm tác vụ cron tự động dọn bản ghi TTL hết hạn; cải thiện trải nghiệm mở deep link lời mời khi chưa cài app.
+  \item \textbf{Ưu tiên trung bình (Trung hạn):} Hỗ trợ nền tảng iOS kèm Live Activity trên màn hình khóa; bổ sung lịch học lặp lại theo tuần cho nhóm học cố định.
+  \item \textbf{Ưu tiên dài hạn:} Bảng thống kê cá nhân riêng tư về tỷ lệ giữ cam kết theo tháng và tích hợp lịch học trường/Google Calendar.
+\end{enumerate}

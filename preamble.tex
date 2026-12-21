@@ -1,0 +1,150 @@
+% =============================================================================
+% LockIn Assignment 3 Report — HCMUT Standard Preamble
+% Compatible with BOTH pdfLaTeX (T5/utf8) and Tectonic / XeLaTeX / LuaLaTeX
+% =============================================================================
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \IfFileExists{mathptmx.sty}{\usepackage{mathptmx}}{}
+\else
+  \usepackage{fontspec}
+  \usepackage[vietnamese]{babel}
+  \IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}%
+  }{%
+    \setmainfont{texgyretermes-regular.otf}[
+      BoldFont=texgyretermes-bold.otf,
+      ItalicFont=texgyretermes-italic.otf,
+      BoldItalicFont=texgyretermes-bolditalic.otf
+    ]%
+  }
+  \IfFontExistsTF{Arial}{%
+    \setsansfont{Arial}%
+  }{%
+    \setsansfont{texgyreheros-regular.otf}[
+      BoldFont=texgyreheros-bold.otf,
+      ItalicFont=texgyreheros-italic.otf,
+      BoldItalicFont=texgyreheros-bolditalic.otf
+    ]%
+  }
+  \IfFontExistsTF{Consolas}{%
+    \setmonofont{Consolas}[Scale=0.86]%
+  }{%
+    \setmonofont{lmmono10-regular.otf}[Scale=0.86]%
+  }
+\fi
+
+% Page geometry — Standard HCMUT BTL margins (A4, left 3cm for binding)
+\usepackage[
+  a4paper,
+  left=3.0cm,
+  right=2.0cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  headheight=15pt
+]{geometry}
+
+% Core typography, spacing, and tables
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.5em}
+
+% Colors & Hyperlinks
+\usepackage[table]{xcolor}
+\definecolor{hcmutBlue}{HTML}{032B91}
+\definecolor{lockinBlue}{HTML}{0A5FC2}
+\definecolor{softBlue}{HTML}{E7F0FB}
+\definecolor{softGray}{HTML}{F5F5F7}
+\definecolor{todoBg}{HTML}{FFF8E6}
+\definecolor{todoBorder}{HTML}{D97706}
+\definecolor{todoInk}{HTML}{92400E}
+\definecolor{okGreen}{HTML}{1D7347}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=hcmutBlue,
+  urlcolor=lockinBlue,
+  citecolor=hcmutBlue,
+  bookmarks=true,
+  bookmarksnumbered=true
+]{hyperref}
+\urlstyle{same}
+
+% Diagrams & Cover border
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, arrows.meta, shapes.geometric, fit, backgrounds}
+
+% Headers & Footers
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}ĐH Bách Khoa TP.HCM — CO3043 (Assignment 3)}
+\fancyhead[R]{\small\color{gray}LockIn — Nhóm L02\_4everYung}
+\fancyfoot[L]{\small\color{gray}Báo cáo Phát triển, Phát hành và Đánh giá Ứng dụng Di động}
+\fancyfoot[R]{\small\color{gray}Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Section formatting
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{hcmutBlue}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\color{lockinBlue}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+
+% Vietnamese captions & TOC titles
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+}
+
+% Highlighted TODO placeholder macros for missing data
+\sloppy
+\newcommand{\todoBox}[2][CẦN BỔ SUNG]{%
+  \par\medskip
+  \noindent\begin{tikzpicture}
+    \node[
+      draw=todoBorder,
+      fill=todoBg,
+      line width=0.9pt,
+      rounded corners=3pt,
+      inner sep=8pt,
+      text width=\dimexpr\textwidth-18pt\relax,
+      align=left
+    ] {%
+      {\bfseries\color{todoInk}[TODO — #1]:}\par\smallskip
+      {\small\color{black}#2}%
+    };
+  \end{tikzpicture}
+  \par\medskip
+}
+
+\newcommand{\todoInline}[1]{%
+  {\bfseries\color{todoInk}[TODO: #1]}%
+}
+
+% Column types for tabularx
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}

@@ -1,0 +1,70 @@
+\section{Tổng quan sản phẩm (Product Overview)}
+
+\subsection{Bài toán, đối tượng mục tiêu và giá trị cốt lõi}
+
+\textbf{Bài toán đặt ra:} Trong khảo sát nền ở Assignment 1 (N=12 sinh viên HCMUT), sinh viên thường xuyên tự lên kế hoạch tự học ngoài giờ nhưng dễ \emph{bắt đầu trễ, bỏ dở giữa chừng hoặc quên luôn lịch hẹn}. Khi rủ bạn cùng học qua nhóm chat (Messenger, Zalo, Discord), lời hẹn rất dễ bị trôi giữa nhiều tin nhắn khác; đến giờ học, cả nhóm phải hỏi lại ai đã bắt đầu, ai bận đột xuất và không có bản ghi rõ ràng ai thực sự đã tham gia.
+
+\textbf{Đối tượng mục tiêu:}
+\begin{itemize}
+  \item \textbf{Nhóm mục tiêu chính:} Sinh viên đại học có nhu cầu tự học, ôn thi hoặc làm bài tập lớn cùng \textbf{1--3 bạn quen} theo khung giờ cố định (tại nhà, ký túc xá, thư viện hoặc quán cà phê) và cần một cơ chế cam kết nhẹ, ít thao tác trên điện thoại cá nhân.
+  \item \textbf{Nhóm ngoài phạm vi MVP:} Người học hoàn toàn một mình, người tìm phòng học công khai với người lạ (public study rooms) hoặc nhóm học sinh THPT.
+\end{itemize}
+
+\textbf{Giá trị cốt lõi (Value Proposition):}
+\begin{quote}
+\emph{``LockIn giúp nhóm 1--3 bạn quen chuyển lời hẹn tự học thành một buổi cam kết rõ ràng về khung giờ, trạng thái nhận lời, tự điểm danh theo giờ máy chủ và bản ghi kết quả cá nhân --- không chat gây nhiễu, không bảng xếp hạng áp lực.''}
+\end{quote}
+
+\subsection{Phạm vi MVP cuối cùng và phân loại trạng thái triển khai}
+
+Dựa trên phạm vi MVP (\texttt{F-01} đến \texttt{F-08}) đã xác định ở Assignment 1, Bảng~\ref{tab:mvp-status} phân loại rõ ràng các tính năng đã hoàn thiện trong bản phát hành \textbf{Android APK v1.0.0}, tính năng triển khai một phần và các tính năng dự kiến cho các phiên bản tương lai.
+
+\begin{table}[H]
+\centering
+\caption{Phân loại trạng thái triển khai các tính năng MVP và định hướng mở rộng}
+\label{tab:mvp-status}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{|c|p{3.0cm}|L|c|}
+\hline
+\rowcolor{softBlue}
+\textbf{Mã} & \textbf{Tính năng} & \textbf{Mô tả thực tế ở bản phát hành v1.0.0} & \textbf{Trạng thái} \\
+\hline
+F-01 & Lịch \& Tạo buổi học & Tạo buổi học với khung giờ tương lai (hỗ trợ qua đêm), múi giờ Việt Nam, màu nhận diện; xem lịch gom theo ngày và mục \emph{Chờ bạn trả lời}. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-02 & Định danh \& Mời 1--3 bạn & Đăng nhập không mật khẩu bằng \textbf{Email OTP 6 số}; mời 1--3 bạn qua email (gửi email thật qua Mailjet) kèm link mời sâu (\texttt{lockin://invite/:token}) và bảo mật danh sách thành viên. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-03 & Nhận lời / Từ chối (RSVP) & Hỗ trợ đầy đủ \texttt{Pending / Accepted / Declined / Expired}; cho phép gửi lại lời mời (cooldown 60 giây) và rút lui sau khi đổi giờ. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-04 & Tự điểm danh theo giờ máy chủ & Cổng điểm danh mở trong \texttt{[start - 5p, end)}; phân loại \textbf{Đúng giờ} ($\le$ start + 5p) và \textbf{Trễ} ($>$ start + 5p) hoàn toàn theo đồng hồ server. Người tạo cũng phải tự điểm danh. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-05 & Màn hình phiên chung (Shared View) & Đồng hồ đếm ngược đồng bộ \texttt{X-Server-Time}, hiển thị trạng thái điểm danh và kết quả của nhóm cho người tạo và bạn đã nhận lời. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-06 & Nhắc trước giờ học & Thông báo cục bộ (\texttt{expo-notifications}) nhắc trước 10 phút khi người dùng bật trong Hồ sơ và cấp quyền thông báo. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-07 & Tự báo kết quả \& Lịch sử & Tự báo \textbf{Học xong} (sau giờ kết thúc) hoặc \textbf{Rời sớm} (trong buổi); xem lại tab Lịch sử kèm tìm kiếm và bộ lọc trạng thái. & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+F-08 & Chỉnh sửa \& Hủy buổi học & Cho phép người tạo sửa nội dung/giờ/người mời hoặc hủy buổi trước mốc \texttt{start - 5p}; kiểm soát xung đột bằng \texttt{version} (optimistic locking). & \textbf{\color{okGreen}Hoàn thiện} \\
+\hline
+P-01 & Trạng thái màn khóa (Live Activity) & Thiết kế Figma (Assignment 2) có minh họa Live Activity trên iOS; bản phát hành Android v1.0.0 dùng thông báo cục bộ và màn hình đếm ngược trong app. & \textbf{\color{todoInk}Một phần} \\
+\hline
+P-02 & Dọn dẹp dữ liệu hết hạn (TTL Cleanup) & Các bản ghi OTP hết hạn, refresh token thu hồi và outbox đã gửi chưa có cron tự động dọn định kỳ. & \textbf{\color{todoInk}Một phần} \\
+\hline
+X-01 & Thông báo đẩy từ xa (FCM/APNs) & Gửi push tức thời khi có lời mời mới hoặc khi chủ phòng hủy/đổi giờ buổi học. & \textbf{Tương lai} \\
+\hline
+X-02 & Phiên bản iOS \& Live Activity & Hỗ trợ iOS chính thức kèm Live Activity trên màn hình khóa. & \textbf{Tương lai} \\
+\hline
+X-03 & Lịch lặp định kỳ \& Thống kê cá nhân & Lặp lịch học theo tuần cho nhóm cố định và tổng hợp tỷ lệ giữ cam kết cá nhân (riêng tư, không bảng xếp hạng). & \textbf{Tương lai} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Những thay đổi đáng chú ý so với định nghĩa ở Assignment 1}
+
+So với tài liệu định nghĩa sản phẩm ban đầu ở Assignment 1 (\texttt{09-MVP-Scope-Impact-Effort.md} và \texttt{19-Project-Architecture.md}), nhóm đã thực hiện \textbf{3 điều chỉnh có chủ đích} dựa trên thực tế triển khai:
+
+\begin{enumerate}
+  \item \textbf{Hỗ trợ chỉnh sửa buổi học trực tiếp (vượt kỳ vọng F-08):} Ban đầu F-08 dự kiến đổi giờ bằng cách hủy rồi tạo mới. Trong bản v1.0.0, nhóm đã triển khai chỉnh sửa trực tiếp (nội dung, thời gian, thêm/bớt người mời) trước mốc \texttt{start - 5p} kèm cơ chế rút lui (\emph{withdraw}) cho thành viên khi lịch thay đổi và kiểm soát đồng thời bằng \texttt{version}.
+  \item \textbf{Chuyển Backend từ Supabase RPC sang NestJS 11 + Prisma 6 + PostgreSQL 17:} Thay vì dùng trực tiếp Supabase Auth và PL/pgSQL RPC như dự kiến ở Assignment 1, nhóm tự phát triển backend NestJS để kiểm soát chặt chẽ transaction, idempotency, đồng hồ server, gửi email ngoài miền qua Mailjet và kiểm thử tự động đạt độ phủ $>93\%$ (chi tiết tại Mục~\ref{sec:architecture}).
+  \item \textbf{Tập trung hoàn thiện Android 13+ (API 33) trước iOS:} Do yêu cầu nộp file APK cài đặt độc lập trên Android 13 và giới hạn phần cứng build iOS, nhóm ưu tiên tối ưu trải nghiệm Android thật (nút Back vật lý, keyboard-safe sheets, adaptive icon N6, thông báo Android) và hoãn iOS Live Activity sang giai đoạn sau.
+\end{enumerate}

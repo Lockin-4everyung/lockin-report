@@ -1,0 +1,36 @@
+\documentclass[12pt, a4paper]{article}
+
+\input{preamble}
+
+\begin{document}
+
+% Trang bìa chuẩn HCMUT
+\input{sections/00-cover}
+
+% Mục lục, Danh mục hình ảnh, Danh mục bảng biểu
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+% Nội dung chính
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01-product-overview}
+\newpage
+\input{sections/02-architecture}
+\newpage
+\input{sections/03-ux-implementation}
+\newpage
+\input{sections/04-process-team}
+\newpage
+\input{sections/05-testing-deployment}
+\newpage
+\input{sections/06-evaluation-future}
+\newpage
+\input{sections/07-deliverables}
+
+\end{document}

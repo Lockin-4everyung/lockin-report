@@ -1,0 +1,72 @@
+\section{Trải nghiệm người dùng và Thiết kế di động (User Experience)}
+
+\subsection{Các luồng người dùng chính và giao diện triển khai}
+
+Ứng dụng giữ thiết kế tối giản xoay quanh \textbf{4 luồng cốt lõi} của một buổi học: (1) Đăng nhập Email OTP $\rightarrow$ (2) Tạo buổi \& gửi lời mời cho 1--3 bạn $\rightarrow$ (3) Nhận lời mời qua tab Lịch hoặc link mời $\rightarrow$ (4) Điểm danh theo khung giờ, theo dõi tiến độ nhóm và tự báo kết quả vào Lịch sử. Hình~\ref{fig:ux-screens} minh họa 4 màn hình đại diện cho vòng đời một buổi học.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/screen-chi-tiet.png}
+  \caption{Chi tiết buổi học}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/screen-loi-moi.png}
+  \caption{Nhận lời mời}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/screen-dang-hoc.png}
+  \caption{Đang học \& Điểm danh}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/screen-ket-qua.png}
+  \caption{Tự báo kết quả}
+\end{subfigure}
+\caption{Các màn hình chính trong vòng đời một buổi học trên LockIn}
+\label{fig:ux-screens}
+\end{figure}
+
+\todoBox[ẢNH CHỤP MÀN HÌNH THẬT TRÊN ANDROID]{%
+  Hình~\ref{fig:ux-screens} hiện đang sử dụng bộ ảnh màn hình thiết kế từ \texttt{lockin-landing-page}. Trước khi xuất PDF nộp cuối cùng, nhóm nên chụp 4 ảnh màn hình thật từ điện thoại Android chạy \textbf{APK v1.0.0} (đã che email cá nhân) và chép đè vào \texttt{figures/screen-*.png} để minh họa đúng sản phẩm đã triển khai (Assignment 3 — Mục 2.3).%
+}
+
+\subsection{Xử lý các trạng thái UI và Đặc thù môi trường di động}
+
+Đáp ứng Mục 3.2 và 3.4 của đề bài, \texttt{Lockin-FE} xử lý đầy đủ các trạng thái giao diện và ràng buộc đặc thù của thiết bị Android:
+\begin{itemize}
+  \item \textbf{Trạng thái Loading \& Server Cold-Start:} Vì backend Render Free có thể ngủ sau 15 phút không hoạt động, hook \texttt{useRequest} và \texttt{RequestFeedback} tự động hiển thị thông báo \emph{``Đang kết nối máy chủ…''} khi yêu cầu kéo dài, giúp người dùng hiểu ứng dụng đang khởi động server chứ không bị treo.
+  \item \textbf{Mạng chập chờn \& Offline:} Tích hợp \texttt{NetInfo} và \texttt{OfflineBanner} báo trạng thái mất kết nối, giữ nguyên lịch đã cache từ TanStack Query để người dùng vẫn xem được giờ học, đồng thời hiển thị sheet \emph{``Gửi không được''} kèm nút thử lại an toàn bằng \texttt{Idempotency-Key} khi gửi thao tác lúc rớt mạng.
+  \item \textbf{Trạng thái rỗng (Empty) \& Lỗi (Error):} Chuẩn hóa qua component \texttt{StateView} (ví dụ: lịch trống, lịch sử chưa có buổi nào, link buổi học không tồn tại \texttt{/commitments/999}, sai mã OTP).
+  \item \textbf{Quyền thiết bị \& Thông báo:} Xin quyền thông báo Android một cách ngữ cảnh khi bật nhắc trước 10 phút trong mục Hồ sơ; nếu người dùng từ chối quyền, ứng dụng không bị lỗi mà vẫn hoạt động bình thường với lịch trong app.
+  \item \textbf{Điều hướng \& Bàn phím Android:} Xử lý nút Back vật lý quay về màn hình chính (\texttt{useHomeOnBack}), căn chỉnh vùng an toàn (\texttt{react-native-safe-area-context}) và chỉnh sheet tránh bàn phím che nút hành động (commit \texttt{81f4bba}).
+\end{itemize}
+
+\subsection{Khác biệt đáng chú ý giữa thiết kế Figma (Assignment 2) và bản triển khai Android v1.0.0}
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu các điểm thay đổi chính so với thiết kế Figma ở Assignment 2}
+\label{tab:figma-diff}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{|l|L|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Hạng mục} & \textbf{Thiết kế Figma (Assignment 2)} & \textbf{Bản Android v1.0.0 \& Lý do điều chỉnh} \\
+\hline
+Màn hình khóa (Live Activity) & Minh họa widget Live Activity đếm giờ trên màn hình khóa iOS. & Chuyển sang thông báo cục bộ trước 10 phút + đếm ngược trực tiếp trong màn chi tiết do v1.0.0 tập trung nền tảng Android 13+. \\
+\hline
+Xử lý độ trễ mạng \& Offline & Thiết kế chủ yếu cho luồng lý tưởng (happy path). & Bổ sung \texttt{OfflineBanner}, thông báo khởi động server Render và sheet thử lại lỗi mạng để tăng độ tin cậy thực tế. \\
+\hline
+Tương tác Android & Dựa trên chuẩn điều hướng iOS (swipe back, modal sheet). & Tinh chỉnh thứ tự nút trên sheet nhắc giờ, xử lý bàn phím Android không che form và hỗ trợ nút Back phần cứng Android. \\
+\hline
+Thành viên rút lui & Chưa thể hiện đầy đủ trạng thái sau khi đổi giờ. & Bổ sung hiển thị rõ thành viên đã rút lui (\emph{withdrawn}) sau kiểm thử máy thật (commit \texttt{960108b}). \\
+\hline
+\end{tabularx}
+\end{table}
