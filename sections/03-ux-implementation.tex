@@ -2,40 +2,65 @@
 
 \subsection{Các luồng người dùng chính và giao diện triển khai}
 
-Ứng dụng giữ thiết kế tối giản xoay quanh \textbf{4 luồng cốt lõi} của một buổi học: (1) Đăng nhập Email OTP $\rightarrow$ (2) Tạo buổi \& gửi lời mời cho 1-3 bạn $\rightarrow$ (3) Nhận lời mời qua tab Lịch hoặc link mời $\rightarrow$ (4) Điểm danh theo khung giờ, theo dõi tiến độ nhóm và tự báo kết quả vào Lịch sử. Hình~\ref{fig:ux-screens} minh họa 4 màn hình đại diện cho vòng đời một buổi học.
+Ứng dụng giữ thiết kế tối giản xoay quanh \textbf{4 luồng cốt lõi} của một buổi học: (1) Đăng nhập Email OTP $\rightarrow$ (2) Tạo buổi \& gửi lời mời cho 1-3 bạn $\rightarrow$ (3) Nhận lời mời qua email / link mời hoặc tab Lịch $\rightarrow$ (4) Điểm danh theo khung giờ, theo dõi tiến độ nhóm và tự báo kết quả vào Lịch sử. Hình~\ref{fig:ux-screens} và Hình~\ref{fig:ux-mobile-states} minh họa \textbf{8 ảnh chụp màn hình thật từ điện thoại Android chạy bản APK v1.0.0} (đã ẩn thông tin email cá nhân).
 
 \begin{figure}[H]
 \centering
 \begin{subfigure}[b]{0.23\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{figures/screen-chi-tiet.png}
-  \caption{Chi tiết buổi học}
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-lich.png}}
+  \caption{Tab Lịch}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{0.23\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{figures/screen-loi-moi.png}
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-tao-moi.png}}
+  \caption{Gửi lời mời}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-loi-moi.png}}
   \caption{Nhận lời mời}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{0.23\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{figures/screen-dang-hoc.png}
-  \caption{Đang học \& Điểm danh}
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-chi-tiet.png}}
+  \caption{Chi tiết buổi học}
+\end{subfigure}
+\caption{Các màn hình luồng chính chụp thật trên thiết bị Android (APK v1.0.0)}
+\label{fig:ux-screens}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-email-invite.png}}
+  \caption{Email mời thật}
 \end{subfigure}
 \hfill
 \begin{subfigure}[b]{0.23\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{figures/screen-ket-qua.png}
-  \caption{Tự báo kết quả}
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-notification.png}}
+  \caption{Thông báo nhắc giờ}
 \end{subfigure}
-\caption{Các màn hình chính trong vòng đời một buổi học trên LockIn}
-\label{fig:ux-screens}
+\hfill
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-lich-su.png}}
+  \caption{Tab Lịch sử}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.23\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-ho-so.png}}
+  \caption{Hồ sơ \& Nhắc giờ}
+\end{subfigure}
+\caption{Email giao dịch Mailjet, thông báo cục bộ Android 13+, Lịch sử và Hồ sơ (đã che email cá nhân)}
+\label{fig:ux-mobile-states}
 \end{figure}
-
-\todoBox[ẢNH CHỤP MÀN HÌNH THẬT TRÊN ANDROID]{%
-  Hình~\ref{fig:ux-screens} hiện đang sử dụng bộ ảnh màn hình thiết kế từ \texttt{lockin-landing-page}. Trước khi xuất PDF nộp cuối cùng, nhóm nên chụp 4 ảnh màn hình thật từ điện thoại Android chạy \textbf{APK v1.0.0} (đã che email cá nhân) và chép đè vào \texttt{figures/screen-*.png} để minh họa đúng sản phẩm đã triển khai (Assignment 3 - Mục 2.3).%
-}
 
 \subsection{Xử lý các trạng thái UI và Đặc thù môi trường di động}
 
