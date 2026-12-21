@@ -6,13 +6,13 @@
 
 \textbf{Đối tượng mục tiêu:}
 \begin{itemize}
-  \item \textbf{Nhóm mục tiêu chính:} Sinh viên đại học có nhu cầu tự học, ôn thi hoặc làm bài tập lớn cùng \textbf{1--3 bạn quen} theo khung giờ cố định (tại nhà, ký túc xá, thư viện hoặc quán cà phê) và cần một cơ chế cam kết nhẹ, ít thao tác trên điện thoại cá nhân.
+  \item \textbf{Nhóm mục tiêu chính:} Sinh viên đại học có nhu cầu tự học, ôn thi hoặc làm bài tập lớn cùng \textbf{1-3 bạn quen} theo khung giờ cố định (tại nhà, ký túc xá, thư viện hoặc quán cà phê) và cần một cơ chế cam kết nhẹ, ít thao tác trên điện thoại cá nhân.
   \item \textbf{Nhóm ngoài phạm vi MVP:} Người học hoàn toàn một mình, người tìm phòng học công khai với người lạ (public study rooms) hoặc nhóm học sinh THPT.
 \end{itemize}
 
 \textbf{Giá trị cốt lõi (Value Proposition):}
 \begin{quote}
-\emph{``LockIn giúp nhóm 1--3 bạn quen chuyển lời hẹn tự học thành một buổi cam kết rõ ràng về khung giờ, trạng thái nhận lời, tự điểm danh theo giờ máy chủ và bản ghi kết quả cá nhân --- không chat gây nhiễu, không bảng xếp hạng áp lực.''}
+\emph{``LockIn giúp nhóm 1-3 bạn quen chuyển lời hẹn tự học thành một buổi cam kết rõ ràng về khung giờ, trạng thái nhận lời, tự điểm danh theo giờ máy chủ và bản ghi kết quả cá nhân - không chat gây nhiễu, không bảng xếp hạng áp lực.''}
 \end{quote}
 
 \subsection{Phạm vi MVP cuối cùng và phân loại trạng thái triển khai}
@@ -32,7 +32,7 @@ Dựa trên phạm vi MVP (\texttt{F-01} đến \texttt{F-08}) đã xác định
 \hline
 F-01 & Lịch \& Tạo buổi học & Tạo buổi học với khung giờ tương lai (hỗ trợ qua đêm), múi giờ Việt Nam, màu nhận diện; xem lịch gom theo ngày và mục \emph{Chờ bạn trả lời}. & \textbf{\color{okGreen}Hoàn thiện} \\
 \hline
-F-02 & Định danh \& Mời 1--3 bạn & Đăng nhập không mật khẩu bằng \textbf{Email OTP 6 số}; mời 1--3 bạn qua email (gửi email thật qua Mailjet) kèm link mời sâu (\texttt{lockin://invite/:token}) và bảo mật danh sách thành viên. & \textbf{\color{okGreen}Hoàn thiện} \\
+F-02 & Định danh \& Mời 1-3 bạn & Đăng nhập không mật khẩu bằng \textbf{Email OTP 6 số}; mời 1-3 bạn qua email (gửi email thật qua Mailjet) kèm link mời sâu (\texttt{lockin://invite/:token}) và bảo mật danh sách thành viên. & \textbf{\color{okGreen}Hoàn thiện} \\
 \hline
 F-03 & Nhận lời / Từ chối (RSVP) & Hỗ trợ đầy đủ \texttt{Pending / Accepted / Declined / Expired}; cho phép gửi lại lời mời (cooldown 60 giây) và rút lui sau khi đổi giờ. & \textbf{\color{okGreen}Hoàn thiện} \\
 \hline

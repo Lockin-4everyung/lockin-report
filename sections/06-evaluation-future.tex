@@ -11,14 +11,14 @@
 
 \subsection{Kiểm thử người dùng và Thu thập phản hồi (Section 4.2 \& 4.5)}
 
-Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 người dùng ngoài nhóm} (sinh viên sử dụng Android 13+), yêu cầu người tham gia trực tiếp cài đặt \texttt{LockIn.apk} và thực hiện 6 nhiệm vụ đại diện (\texttt{T1}: Cài đặt \& đăng nhập OTP; \texttt{T2}: Tạo buổi \& mời bạn; \texttt{T3}: Nhận lời mời; \texttt{T4}: Điểm danh; \texttt{T5}: Báo kết quả \& xem Lịch sử; \texttt{T6}: Bật nhắc giờ \& Hồ sơ), sau đó điền phiếu khảo sát ẩn danh qua Google Form và phỏng vấn nhanh 3--5 phút.
+Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 người dùng ngoài nhóm} (sinh viên sử dụng Android 13+), yêu cầu người tham gia trực tiếp cài đặt \texttt{LockIn.apk} và thực hiện 6 nhiệm vụ đại diện (\texttt{T1}: Cài đặt \& đăng nhập OTP; \texttt{T2}: Tạo buổi \& mời bạn; \texttt{T3}: Nhận lời mời; \texttt{T4}: Điểm danh; \texttt{T5}: Báo kết quả \& xem Lịch sử; \texttt{T6}: Bật nhắc giờ \& Hồ sơ), sau đó điền phiếu khảo sát ẩn danh qua Google Form và phỏng vấn nhanh 3-5 phút.
 
 \todoBox[KẾT QUẢ USER TESTING THỰC TẾ ($\ge$ 5 NGƯỜI NGOÀI NHÓM)]{%
-  Sau khi hoàn tất kiểm thử với $\ge$ 5 người tham gia (\texttt{P01..P05+}), điền các số liệu thực tế từ Google Form và Google Sheet \texttt{03-observation-and-results-log} vào bảng dưới đây và chèn 1--2 ảnh bằng chứng ẩn danh (đã che email/thông tin cá nhân):
+  Sau khi hoàn tất kiểm thử với $\ge$ 5 người tham gia (\texttt{P01..P05+}), điền các số liệu thực tế từ Google Form và Google Sheet \texttt{03-observation-and-results-log} vào bảng dưới đây và chèn 1-2 ảnh bằng chứng ẩn danh (đã che email/thông tin cá nhân):
   \begin{itemize}
     \item Số lượng người tham gia thực tế ($N \ge 5$), khoảng thời gian test và thiết bị Android sử dụng.
-    \item Tỷ lệ hoàn thành từng nhiệm vụ \texttt{T1--T6} (\texttt{Pass / Pass assisted / Fail}).
-    \item Điểm trung bình thang 1--5 cho: \textbf{Usability}, \textbf{Reliability}, \textbf{Performance}, \textbf{Usefulness}, \textbf{Satisfaction}.
+    \item Tỷ lệ hoàn thành từng nhiệm vụ \texttt{T1-T6} (\texttt{Pass / Pass assisted / Fail}).
+    \item Điểm trung bình thang 1-5 cho: \textbf{Usability}, \textbf{Reliability}, \textbf{Performance}, \textbf{Usefulness}, \textbf{Satisfaction}.
     \item Tóm tắt các lỗi/khó khăn quan sát được và đề xuất hàng đầu từ người dùng.
   \end{itemize}%
 }
@@ -72,7 +72,7 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
   Sau khi kết thúc đợt test $\ge$ 5 người, chạy \texttt{lockin-backend/docs/usage-metrics-queries.sql} trên DB production và chụp ảnh dashboard Sentry, sau đó điền vào đây:
   \begin{enumerate}
     \item \textbf{Số liệu kỹ thuật (Sentry \& Outbox):} Tổng số request, số lỗi 5xx, độ trễ p50/p95 (ms), tỷ lệ gửi email Mailjet thành công (\%). Chèn ảnh chụp dashboard Sentry.
-    \item \textbf{Số liệu tương tác (SQL Queries \#1--\#6):} Tổng số tài khoản test, số buổi học tạo mới, tỷ lệ RSVP (\%), tỷ lệ điểm danh đúng giờ/trễ (\%), tỷ lệ tự báo kết quả (\%).
+    \item \textbf{Số liệu tương tác (SQL Queries \#1-\#6):} Tổng số tài khoản test, số buổi học tạo mới, tỷ lệ RSVP (\%), tỷ lệ điểm danh đúng giờ/trễ (\%), tỷ lệ tự báo kết quả (\%).
     \item \textbf{Diễn giải \& Hạn chế:} Giải thích nguyên nhân các điểm rơi (drop-off), độ trễ cold-start nếu có, và thừa nhận giới hạn cỡ mẫu nhỏ / thời gian pilot ngắn.
   \end{enumerate}%
 }

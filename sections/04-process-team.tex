@@ -4,7 +4,7 @@
 
 Nhóm \textbf{L02\_4everYung} tổ chức toàn bộ mã nguồn và tài liệu trong GitHub Organization \href{https://github.com/Lockin-4everyung}{\texttt{Lockin-4everyung}} gồm 4 repository tách biệt theo trách nhiệm: \texttt{lockin-mobile} (tài liệu nghiên cứu \& kế hoạch Assignment 1), \texttt{lockin-backend} (REST API \& Prisma), \texttt{Lockin-FE} (ứng dụng Android Expo/React Native) và \texttt{lockin-landing-page} (trang giới thiệu \& phát hành).
 
-Quy trình làm việc sử dụng nhánh tính năng (\emph{feature branches}), Pull Request có kiểm tra CI tự động trên \texttt{lockin-backend} (PR \#1--\#16), chuẩn hóa commit theo ngữ nghĩa (\texttt{feat:}, \texttt{fix:}, \texttt{build:}) trên \texttt{Lockin-FE} và gắn thẻ phát hành \texttt{v1.0.0} gắn liền với tệp \texttt{LockIn.apk}.
+Quy trình làm việc sử dụng nhánh tính năng (\emph{feature branches}), Pull Request có kiểm tra CI tự động trên \texttt{lockin-backend} (PR \#1-\#16), chuẩn hóa commit theo ngữ nghĩa (\texttt{feat:}, \texttt{fix:}, \texttt{build:}) trên \texttt{Lockin-FE} và gắn thẻ phát hành \texttt{v1.0.0} gắn liền với tệp \texttt{LockIn.apk}.
 
 \begin{table}[H]
 \centering
@@ -37,7 +37,7 @@ Huy Nguyễn & \texttt{@huynguyen1234567890} & Tổ chức kiểm thử người
 
 \subsection{Khai báo sử dụng AI và Đóng góp sinh viên (Section 5.2)}
 
-Theo quy định tại Mục 5 của đề bài, nhóm phân loại mức độ hỗ trợ của AI theo 4 cấp: \textbf{L0} (Sinh viên tự thực hiện hoàn toàn), \textbf{L1} (AI hỗ trợ gợi ý, giải thích, review hoặc debug; sinh viên làm chính), \textbf{L2} (AI sinh một phần mã/bản nháp ban đầu; sinh viên chỉnh sửa, tích hợp và kiểm chứng sâu) và \textbf{L3} (Phần lớn do AI tạo --- không áp dụng cho phần lõi nộp bài). Chi tiết theo từng module được lưu đầy đủ trong tệp \texttt{AI\_ASSISTANCE.md} của từng repository.
+Theo quy định tại Mục 5 của đề bài, nhóm phân loại mức độ hỗ trợ của AI theo 4 cấp: \textbf{L0} (Sinh viên tự thực hiện hoàn toàn), \textbf{L1} (AI hỗ trợ gợi ý, giải thích, review hoặc debug; sinh viên làm chính), \textbf{L2} (AI sinh một phần mã/bản nháp ban đầu; sinh viên chỉnh sửa, tích hợp và kiểm chứng sâu) và \textbf{L3} (Phần lớn do AI tạo - không áp dụng cho phần lõi nộp bài). Chi tiết theo từng module được lưu đầy đủ trong tệp \texttt{AI\_ASSISTANCE.md} của từng repository.
 
 \begin{table}[H]
 \centering
@@ -50,19 +50,19 @@ Theo quy định tại Mục 5 của đề bài, nhóm phân loại mức độ 
 \rowcolor{softBlue}
 \textbf{Thành phần} & \textbf{Công cụ \& Mức} & \textbf{Đóng góp của AI} & \textbf{Đóng góp \& Kiểm chứng của sinh viên} & \textbf{Phụ trách} \\
 \hline
-Kiến trúc Backend \& DB Schema & Gemini (Antigravity) -- \textbf{L1} & Gợi ý mô hình quan hệ, đánh đổi giữa Supabase RPC và NestJS REST API. & Quyết định chuyển sang NestJS 11 + Prisma 6 + PostgreSQL 17; kiểm chứng ràng buộc \& migration cục bộ. & Minh Phan \\
+Kiến trúc Backend \& DB Schema & Gemini (Antigravity) - \textbf{L1} & Gợi ý mô hình quan hệ, đánh đổi giữa Supabase RPC và NestJS REST API. & Quyết định chuyển sang NestJS 11 + Prisma 6 + PostgreSQL 17; kiểm chứng ràng buộc \& migration cục bộ. & Minh Phan \\
 \hline
-Các module API Backend, Mail Outbox \& CI/Sentry & Gemini (Antigravity) -- \textbf{L2} & Hỗ trợ soạn khung module, repository, Mailjet HTTPS transport, Jest test và CI/CD. & Đối chiếu chặt quy tắc LockIn (A1--A2), review PR \#1--\#16, đạt 93.19\% line coverage và pass E2E trên PostgreSQL 17. & Minh Phan \\
+Các module API Backend, Mail Outbox \& CI/Sentry & Gemini (Antigravity) - \textbf{L2} & Hỗ trợ soạn khung module, repository, Mailjet HTTPS transport, Jest test và CI/CD. & Đối chiếu chặt quy tắc LockIn (A1-A2), review PR \#1-\#16, đạt 93.19\% line coverage và pass E2E trên PostgreSQL 17. & Minh Phan \\
 \hline
-Triển khai Production (Render, Supabase, Mailjet, Sentry) & Không -- \textbf{L0} & Không. & Tự khởi tạo dịch vụ, cấu hình biến môi trường/bí mật ngoài Git và chạy smoke test thực tế. & Minh Phan \\
+Triển khai Production (Render, Supabase, Mailjet, Sentry) & Không - \textbf{L0} & Không. & Tự khởi tạo dịch vụ, cấu hình biến môi trường/bí mật ngoài Git và chạy smoke test thực tế. & Minh Phan \\
 \hline
-Ứng dụng Android (\texttt{Lockin-FE}) & \todoInline{Tool} -- \textbf{L2} & Hỗ trợ khung Expo Router, API client, mock server và các bộ unit test ban đầu. & Căn chỉnh toàn bộ UI/UX theo Figma (A2), kiểm thử 7 Jest suites, test máy Android thật, sửa 6 lỗi (commit \texttt{960108b}) và build APK \texttt{v1.0.0}. & Hùng \\
+Ứng dụng Android (\texttt{Lockin-FE}) & \todoInline{Tool} - \textbf{L2} & Hỗ trợ khung Expo Router, API client, mock server và các bộ unit test ban đầu. & Căn chỉnh toàn bộ UI/UX theo Figma (A2), kiểm thử 7 Jest suites, test máy Android thật, sửa 6 lỗi (commit \texttt{960108b}) và build APK \texttt{v1.0.0}. & Hùng \\
 \hline
-Landing Page (bản cập nhật v1.0.0) \& Poster A0 & Gemini (Antigravity) -- \textbf{L2} & Soạn mục hướng dẫn cài đặt, kênh phản hồi trên landing page và bố cục HTML/CSS xuất Poster A0. & Rà soát nội dung, link tải APK, mã QR, tính nhất quán thương hiệu và xuất bản GitHub Pages. & Đức Minh, Hùng \\
+Landing Page (bản cập nhật v1.0.0) \& Poster A0 & Gemini (Antigravity) - \textbf{L2} & Soạn mục hướng dẫn cài đặt, kênh phản hồi trên landing page và bố cục HTML/CSS xuất Poster A0. & Rà soát nội dung, link tải APK, mã QR, tính nhất quán thương hiệu và xuất bản GitHub Pages. & Đức Minh, Hùng \\
 \hline
-Kiểm thử người dùng \& Phân tích số liệu & Không -- \textbf{L0} & Không. & Tự tổ chức phiên test với $\ge$ 5 người ngoài nhóm, ghi nhận quan sát và tự phân tích số liệu. & Đức Minh, Huy Nguyễn \\
+Kiểm thử người dùng \& Phân tích số liệu & Không - \textbf{L0} & Không. & Tự tổ chức phiên test với $\ge$ 5 người ngoài nhóm, ghi nhận quan sát và tự phân tích số liệu. & Đức Minh, Huy Nguyễn \\
 \hline
-Báo cáo Assignment 3 (LaTeX) & Gemini (Antigravity) -- \textbf{L1} & Hỗ trợ dựng khung LaTeX chuẩn HCMUT và rà soát diễn đạt, trình bày. & Cung cấp dữ liệu thực tế từ dự án, tự điền kết quả đánh giá và xác minh toàn bộ nội dung trước khi nộp. & Đức Minh, Huy Nguyễn \\
+Báo cáo Assignment 3 (LaTeX) & Gemini (Antigravity) - \textbf{L1} & Hỗ trợ dựng khung LaTeX chuẩn HCMUT và rà soát diễn đạt, trình bày. & Cung cấp dữ liệu thực tế từ dự án, tự điền kết quả đánh giá và xác minh toàn bộ nội dung trước khi nộp. & Đức Minh, Huy Nguyễn \\
 \hline
 \end{tabularx}
 \end{table}

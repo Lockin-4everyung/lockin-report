@@ -15,7 +15,7 @@ Nhóm áp dụng chiến lược kiểm thử đa tầng trên cả Backend và 
   \item \textbf{Kiểm thử Ứng dụng di động (\texttt{Lockin-FE}):}
   \begin{itemize}
     \item \emph{Phân tích tĩnh:} Kiểm tra kiểu chặt chẽ \texttt{npm run typecheck} (TypeScript 5.9 strict mode + OpenAPI schema) và \texttt{npm run lint} (ESLint 9 / Expo Lint).
-    \item \emph{Automated Unit Tests (\texttt{npm test} -- Jest / \texttt{jest-expo}):} Gồm \textbf{7 bộ test} kiểm tra logic nghiệp vụ cốt lõi: \texttt{commitments/domain.test.ts}, \texttt{schedule/domain.test.ts}, \texttt{invitations/parseInviteToken.test.ts}, \texttt{reminders/planReminder.test.ts}, \texttt{shared/api/client.test.ts}, \texttt{shared/api/mock/server.test.ts} và \texttt{shared/domain/errors.test.ts}.
+    \item \emph{Automated Unit Tests (\texttt{npm test} - Jest / \texttt{jest-expo}):} Gồm \textbf{7 bộ test} kiểm tra logic nghiệp vụ cốt lõi: \texttt{commitments/domain.test.ts}, \texttt{schedule/domain.test.ts}, \texttt{invitations/parseInviteToken.test.ts}, \texttt{reminders/planReminder.test.ts}, \texttt{shared/api/client.test.ts}, \texttt{shared/api/mock/server.test.ts} và \texttt{shared/domain/errors.test.ts}.
     \item \emph{Kiểm thử thủ công với Mock Mode \& Thiết bị Android thật:} Kiểm thử các kịch bản đồng hồ cố định (15:20, 19:28, 19:45, 21:00), mô phỏng mất mạng bằng \texttt{adb shell svc wifi/data disable}, mô phỏng độ trễ server 8 giây (\texttt{EXPO\_PUBLIC\_MOCK\_DELAY\_MS=8000}) và chạy end-to-end trên điện thoại Android thật với backend production.
   \end{itemize}
 \end{enumerate}
@@ -37,15 +37,15 @@ Nhóm áp dụng chiến lược kiểm thử đa tầng trên cả Backend và 
 Ứng dụng hoạt động độc lập hoàn toàn với môi trường cục bộ của nhóm và sử dụng xác thực \textbf{Email OTP không cần mật khẩu}:
 \begin{enumerate}
   \item Tải và cài đặt trực tiếp file \texttt{LockIn.apk} từ \href{https://github.com/Lockin-4everyung/Lockin-FE/releases/tag/v1.0.0}{GitHub Releases v1.0.0} trên thiết bị hoặc máy ảo Android 13 (API 33) trở lên.
-  \item Mở ứng dụng, nhập bất kỳ địa chỉ email hợp lệ nào (cá nhân hoặc \texttt{@hcmut.edu.vn}) để nhận mã OTP 6 số trong khoảng 5--15 giây (kiểm tra mục Spam nếu chưa thấy) và đăng nhập; tài khoản mới được khởi tạo tự động.
+  \item Mở ứng dụng, nhập bất kỳ địa chỉ email hợp lệ nào (cá nhân hoặc \texttt{@hcmut.edu.vn}) để nhận mã OTP 6 số trong khoảng 5-15 giây (kiểm tra mục Spam nếu chưa thấy) và đăng nhập; tài khoản mới được khởi tạo tự động.
   \item Để kiểm thử đầy đủ luồng hai người (Tạo buổi $\rightarrow$ Mời bạn $\rightarrow$ Nhận lời $\rightarrow$ Điểm danh $\rightarrow$ Báo kết quả), có thể dùng 2 địa chỉ email khác nhau trên 2 thiết bị Android, hoặc kết hợp 1 thiết bị Android với Swagger UI tại \url{https://lockin-backend-mgme.onrender.com/api/docs}.
 \end{enumerate}
 
 \subsection{Các hạn chế đã biết của bản phát hành v1.0.0}
 
 \begin{enumerate}
-  \item \textbf{Cold-start của Render Free Tier:} Dịch vụ miễn phí có thể tạm ngủ sau 15 phút không hoạt động (thời gian khởi động lại 30--50 giây). Nhóm đã giảm thiểu bằng dịch vụ ping định kỳ 10 phút (\texttt{cron-job.org} gọi \texttt{GET /health/live}) và hiển thị thông báo rõ ràng trên UI khi chờ kết nối.
+  \item \textbf{Cold-start của Render Free Tier:} Dịch vụ miễn phí có thể tạm ngủ sau 15 phút không hoạt động (thời gian khởi động lại 30-50 giây). Nhóm đã giảm thiểu bằng dịch vụ ping định kỳ 10 phút (\texttt{cron-job.org} gọi \texttt{GET /health/live}) và hiển thị thông báo rõ ràng trên UI khi chờ kết nối.
   \item \textbf{Chưa có thông báo đẩy từ xa (Remote Push):} Nhắc giờ hiện dùng thông báo cục bộ (\texttt{expo-notifications}) kết hợp email lời mời; thay đổi hủy/đổi giờ từ chủ phòng được đồng bộ khi ứng dụng làm mới hoặc quay lại foreground.
-  \item \textbf{Giới hạn hạn mức Mailjet miễn phí:} Tối đa 200 email/ngày (6.000 email/tháng) --- đủ cho giai đoạn thử nghiệm và chấm điểm nhưng cần nâng cấp gói khi mở rộng quy mô toàn trường.
+  \item \textbf{Giới hạn hạn mức Mailjet miễn phí:} Tối đa 200 email/ngày (6.000 email/tháng) - đủ cho giai đoạn thử nghiệm và chấm điểm nhưng cần nâng cấp gói khi mở rộng quy mô toàn trường.
   \item \textbf{Chưa có tác vụ dọn dẹp TTL tự động:} Dữ liệu hết hạn trong \texttt{otp\_challenges}, \texttt{refresh\_tokens} đã thu hồi và \texttt{mail\_outbox} đã gửi chưa có cron job xóa định kỳ.
 \end{enumerate}

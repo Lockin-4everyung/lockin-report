@@ -3,7 +3,7 @@
 
 \subsection{Sơ đồ kiến trúc tổng thể thực tế}
 
-Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client--Server tách biệt hoàn toàn}: ứng dụng di động Android (\texttt{Lockin-FE}) giao tiếp qua HTTPS/JSON với REST API tự phát triển (\texttt{lockin-backend}) triển khai trên Render (Singapore), lưu trữ trên Supabase PostgreSQL 17, gửi email giao dịch qua Mailjet HTTPS API v3.1 và giám sát lỗi tập trung qua Sentry. Hình~\ref{fig:system-arch} minh họa kiến trúc thực tế đang chạy trên môi trường production.
+Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client-Server tách biệt hoàn toàn}: ứng dụng di động Android (\texttt{Lockin-FE}) giao tiếp qua HTTPS/JSON với REST API tự phát triển (\texttt{lockin-backend}) triển khai trên Render (Singapore), lưu trữ trên Supabase PostgreSQL 17, gửi email giao dịch qua Mailjet HTTPS API v3.1 và giám sát lỗi tập trung qua Sentry. Hình~\ref{fig:system-arch} minh họa kiến trúc thực tế đang chạy trên môi trường production.
 
 \begin{figure}[H]
 \centering
@@ -50,7 +50,7 @@ Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client--Server tá
 Ứng dụng di động được tổ chức theo cấu trúc \textbf{Feature-based Architecture} kết hợp \textbf{File-based Routing (Expo Router)}, tách bạch rõ giữa tầng điều hướng (\texttt{app/}), tầng nghiệp vụ theo tính năng (\texttt{src/features/}) và tầng hạ tầng dùng chung (\texttt{src/shared/}):
 
 \begin{itemize}
-  \item \textbf{Điều hướng (\texttt{app/}):} Gồm nhánh xác thực (\texttt{(auth)/login.tsx}), 3 tab chính (\texttt{(tabs)/index.tsx} — Lịch, \texttt{lich-su.tsx} — Lịch sử, \texttt{ho-so.tsx} — Hồ sơ), màn hình chi tiết buổi học (\texttt{commitments/[id].tsx}) và deep link nhận lời mời (\texttt{invite/[token].tsx}).
+  \item \textbf{Điều hướng (\texttt{app/}):} Gồm nhánh xác thực (\texttt{(auth)/login.tsx}), 3 tab chính (\texttt{(tabs)/index.tsx} - Lịch, \texttt{lich-su.tsx} - Lịch sử, \texttt{ho-so.tsx} - Hồ sơ), màn hình chi tiết buổi học (\texttt{commitments/[id].tsx}) và deep link nhận lời mời (\texttt{invite/[token].tsx}).
   \item \textbf{Tầng tính năng (\texttt{src/features/}):} Chia độc lập thành 7 module (\texttt{auth}, \texttt{schedule}, \texttt{commitments}, \texttt{invitations}, \texttt{reminders}, \texttt{history}, \texttt{profile/users}), mỗi module gom riêng repository gọi API, domain logic thuần (dễ unit test) và UI components.
   \item \textbf{Luồng dữ liệu, Quản lý trạng thái \& Lưu trữ cục bộ:}
   \begin{itemize}
