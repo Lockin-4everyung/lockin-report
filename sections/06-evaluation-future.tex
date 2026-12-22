@@ -36,7 +36,7 @@ Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 ng
 \hline
 P01 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
 \hline
-P02 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
+P02 & Oppo Reno 11F 5G (Android 16) & 6/6* & 5/5 & 3/5 & Email OTP/lời mời rơi vào thư rác (Spam); mong muốn tùy biến ảnh nền. \\
 \hline
 P03 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
 \hline
@@ -45,7 +45,32 @@ P04 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} 
 P05 & \todoInline{...} & \todoInline{x/6} & \todoInline{x/5} & \todoInline{x/5} & \todoInline{Tóm tắt quan sát} \\
 \hline
 \end{tabularx}
+\par\smallskip
+{\footnotesize\itshape *Ghi chú: P02 hoàn thành cả 6 tác vụ, trong đó T1-T3 hoàn thành nhưng hơi vướng do email OTP/lời mời rơi vào thư rác (Spam).}
 \end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.27\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/testing-p02-login.png}}
+  \caption{Đăng nhập OTP \& warm-up}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.27\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/testing-p02-ket-qua.png}}
+  \caption{Kết quả 2/2 Học xong}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.27\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/testing-p02-da-huy.png}}
+  \caption{Trạng thái buổi Đã hủy}
+\end{subfigure}
+\caption{Bằng chứng kiểm thử người dùng thực tế trên thiết bị của P02 (Oppo Reno 11F 5G, đã ẩn email cá nhân)}
+\label{fig:testing-p02}
+\end{figure}
 
 \subsection{Giám sát ứng dụng và Phân tích chỉ số sử dụng (Section 4.3)}
 
