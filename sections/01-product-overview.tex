@@ -2,7 +2,12 @@
 
 \subsection{Bài toán, đối tượng mục tiêu và giá trị cốt lõi}
 
-\textbf{Bài toán đặt ra:} Trong khảo sát nền ở Assignment 1 (N=12 sinh viên HCMUT), sinh viên thường xuyên tự lên kế hoạch tự học ngoài giờ nhưng dễ \emph{bắt đầu trễ, bỏ dở giữa chừng hoặc quên luôn lịch hẹn}. Khi rủ bạn cùng học qua nhóm chat (Messenger, Zalo, Discord), lời hẹn rất dễ bị trôi giữa nhiều tin nhắn khác; đến giờ học, cả nhóm phải hỏi lại ai đã bắt đầu, ai bận đột xuất và không có bản ghi rõ ràng ai thực sự đã tham gia.
+\textbf{Bài toán đặt ra:} Trong khảo sát nền \emph{``Khảo sát thói quen tự học và sự cam kết với bạn học''} ($N=19$ sinh viên đại học thu thập từ 08/10 đến 10/11/2026, mở rộng từ mốc 12 phản hồi ở Assignment 1; gồm 13 năm 4, 5 năm 3 và 1 năm 2), dữ liệu tự báo cáo cho thấy vấn đề thực thi kế hoạch tự học diễn ra phổ biến:
+\begin{itemize}
+  \item \textbf{Tỷ lệ lệch kế hoạch cao:} \textbf{15/19 (78,9\%)} gặp trục trặc ở lần tự học gần nhất (11 bắt đầu trễ, 2 bỏ giữa chừng, 2 trì hoãn không học; chỉ 3/19 hoàn thành phần lớn đúng dự định). Trong 7 ngày gần nhất, sinh viên chỉ hoàn thành phần lớn \textbf{61/85 phiên} dự kiến (\textbf{71,8\%}), với \textbf{14/19 (73,7\%)} học thấp hơn kế hoạch do xao nhãng từ điện thoại/mạng xã hội (10/19), mệt mỏi (10/19) và khó bắt đầu (6/19).
+  \item \textbf{Hiệu quả và điểm gãy của việc hẹn bạn học:} \textbf{13/19 (68,4\%)} từng hẹn học với bạn; trong nhóm này, \textbf{13/13 (100\%)} xác nhận biết có bạn đang chờ giúp tăng trách nhiệm (6 rõ rệt, 7 một chút), nhưng \textbf{0/13} giữ được đúng giờ trọn buổi (9 có người vào trễ, 1 bỏ giữa chừng, 1 không xuất hiện, 1 cả nhóm không học). Khi hẹn qua nhóm chat (Messenger, Zalo, Discord), lời hẹn dễ bị trôi và thiếu cơ chế xác nhận rõ ràng ai đã tham gia.
+  \item \textbf{Cơ sở trực tiếp cho phạm vi MVP:} Mức độ hữu ích kỳ vọng của luồng cam kết đạt trung bình \textbf{3,21/5} (9/19 chấm 4-5/5), cao hơn nhu cầu phòng học công khai với người lạ (\textbf{2,74/5}, 9/19 chấm thấp 1-2/5) kèm lo ngại quấy rối/kém động lực; đồng thời \textbf{11/19} muốn thông báo khi có lời mời hoặc sắp đến giờ học và \textbf{13/19 (68,4\%)} sẵn sàng cài app nếu hữu ích hoặc bạn bè cùng dùng (3/19 muốn xem trước qua liên kết web). Các tín hiệu này định hình trực tiếp quyết định bỏ phòng công khai, tập trung vào nhóm \textbf{1-3 bạn quen}, bổ sung trang xem trước lời mời qua HTTPS (\texttt{GET /invite/:token}) và giữ luồng thao tác gọn nhẹ.
+\end{itemize}
 
 \textbf{Đối tượng mục tiêu:}
 \begin{itemize}
