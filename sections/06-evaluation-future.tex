@@ -72,6 +72,29 @@ P06 & Oppo Reno 10 Pro+ (Android 16) & 6/6* & 4,5/5 & 4/5 & Nhận mã OTP hơi 
 \label{fig:testing-p02}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.27\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/testing-p04-reminder-modal.png}}
+  \caption{Bật nhắc trước 10 phút}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.27\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/testing-p04-live-countdown.png}}
+  \caption{Phiên học đang diễn ra}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.27\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/testing-p04-ket-qua.png}}
+  \caption{Kết quả 2/2 Học xong}
+\end{subfigure}
+\caption{Bằng chứng kiểm thử người dùng thực tế trên thiết bị của P04 (Xiaomi 15T Pro, Android 16, đã ẩn email cá nhân)}
+\label{fig:testing-p04}
+\end{figure}
+
 \subsection{Giám sát ứng dụng và Phân tích chỉ số sử dụng (Section 4.3)}
 
 Nhóm lựa chọn kết hợp \textbf{Sentry (\texttt{@sentry/node})} cùng \textbf{truy vấn tổng hợp ẩn danh từ PostgreSQL} (\texttt{lockin-backend/docs/usage-metrics-queries.sql}) để bao phủ đồng thời hai khía cạnh bắt buộc:
