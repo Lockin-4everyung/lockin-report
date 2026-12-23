@@ -1,0 +1,72 @@
+% ============================================================================
+% UML 2.5 Deployment Diagram (dep) - LockIn v1.0.0 Production Architecture
+% Follows OMG UML 2.5: 3D Node cubes (<<device>>, <<executionEnvironment>>),
+% <<artifact>> with folded-doc icons, undirected CommunicationPaths with protocols,
+% folded-corner UML Note, and Annex A pentagon frame.
+% ============================================================================
+\begin{tikzpicture}[uml]
+  % ================= 1. Android Client Device =================
+  \umlnode{0}{0}{5.6}{-5.2}{2.2mm}{\stereo{device}\\\textbf{Thiết bị Android 13+} {\tiny (API 33+)}}
+
+  % Execution environment inside Android
+  \draw[fill=white] (0.35,-1.15) rectangle (5.25,-4.85);
+  \node[anchor=north west, align=left, inner sep=1.2mm] at (0.4,-1.2) {\stereo{executionEnvironment}\\\textbf{Android OS / Expo Runtime}};
+
+  \node[umlart, minimum width=4.3cm] (apk) at (2.8,-2.45) {\stereo{artifact} LockIn.apk (v1.0.0)};
+  \node[umlart, minimum width=4.3cm] (sec) at (2.8,-3.35) {\stereo{artifact} Expo SecureStore};
+  \node[umlart, minimum width=4.3cm] (asy) at (2.8,-4.25) {\stereo{artifact} AsyncStorage / Notif};
+  \foreach \n in {apk,sec,asy} {\articon{\n}}
+
+  % ================= 2. Render Web Service =================
+  \umlnode{8.4}{0}{14.8}{-5.2}{2.2mm}{\stereo{executionEnvironment}\\\textbf{Render Web Service} {\tiny (Singapore)}}
+
+  % Docker / Node runtime
+  \draw[fill=white] (8.75,-1.15) rectangle (14.45,-4.85);
+  \node[anchor=north west, align=left, inner sep=1.2mm] at (8.8,-1.2) {\stereo{executionEnvironment}\\\textbf{Docker Container (Node.js 22)}};
+
+  \node[umlart, minimum width=4.9cm] (be) at (11.6,-2.5) {\stereo{artifact} lockin-backend (NestJS 11)};
+  \node[umlart, minimum width=4.9cm] (outbox) at (11.6,-3.45) {\stereo{artifact} MailOutbox Worker};
+  \node[umlart, minimum width=4.9cm] (prisma) at (11.6,-4.35) {\stereo{artifact} Prisma Client 6};
+  \foreach \n in {be,outbox,prisma} {\articon{\n}}
+
+  % ================= 3. Supabase PostgreSQL 17 =================
+  \umlnode{0}{-7.2}{6.6}{-10.6}{2.2mm}{\stereo{executionEnvironment}\\\textbf{Supabase Cloud} {\tiny (Singapore)}}
+  \draw[fill=white] (0.35,-8.3) rectangle (6.25,-10.25);
+  \node[anchor=north west, align=left, inner sep=1.2mm] at (0.4,-8.35) {\stereo{executionEnvironment}\\\textbf{PostgreSQL 17} {\tiny (IPv4 Pooler :5432)}};
+  \node[umlart, minimum width=5.1cm] (db) at (3.3,-9.55) {\stereo{artifact} lockin\_db (Schema \& Migrations)};
+  \articon{db}
+
+  % ================= 4. Mailjet Send API v3.1 =================
+  \umlnode{8.4}{-7.2}{14.8}{-10.6}{2.2mm}{\stereo{executionEnvironment}\\\textbf{Mailjet Cloud} {\tiny (External Service)}}
+  \node[umlart, minimum width=5.3cm] (mj) at (11.6,-9.05) {\stereo{artifact} Send API v3.1 (HTTPS :443)};
+  \articon{mj}
+  \node[align=center, font=\tiny\sffamily] at (11.6,-10.0) {Giao nhận email OTP \& lời mời học};
+
+  % ================= 5. Sentry & Cron-job.org (Right column) =================
+  \umlnode{17.2}{0}{21.6}{-3.1}{2.0mm}{\stereo{executionEnvironment}\\\textbf{Sentry Cloud}}
+  \node[umlart, minimum width=3.7cm] (sn) at (19.4,-2.05) {\stereo{artifact} Error \& Trace\\Ingest (20\%)};
+  \articon{sn}
+
+  \umlnode{17.2}{-4.1}{21.6}{-6.7}{2.0mm}{\stereo{executionEnvironment}\\\textbf{Cron-job.org}}
+  \node[umlart, minimum width=3.7cm] (cr) at (19.4,-5.75) {\stereo{artifact} Keep-Alive\\Probe (10p)};
+  \articon{cr}
+
+  % ================= UML Note (folded corner) =================
+  \node[umlnote=4.2cm, font=\tiny\sffamily] (n1) at (19.4,-9.0) {\textbf{Ghi chú vận hành:}\\Render Free chặn cổng SMTP (25/465/587), nên Outbox gửi mail qua Mailjet HTTPS :443. Token lời mời được ẩn thành \texttt{[REDACTED]} trước khi gửi Sentry.};
+  \umlnotecorner{n1}
+  \draw[dashed] (n1.west) -- (14.8,-9.0);
+
+  % ================= Communication Paths (UML 2.5: solid undirected) =================
+  \draw[commpath] (5.82,-2.5) -- node[umllbl, above] {\stereo{HTTPS / JSON}} node[umllbl, below] {\tiny JWT + Idempotency-Key} (8.4,-2.5);
+
+  \draw[commpath] (10.2,-5.2) -- (10.2,-6.15) -| node[umllbl, above, pos=0.26] {\stereo{PostgreSQL / TLS :5432}} (3.3,-6.98);
+
+  \draw[commpath] (12.4,-5.2) -- node[umllbl, right] {\stereo{HTTPS :443}} (12.4,-6.98);
+
+  \draw[commpath] (15.02,-1.6) -- node[umllbl, above] {\stereo{HTTPS}} (17.2,-1.6);
+
+  \draw[commpath] (15.02,-4.75) -- node[umllbl, above, align=center] {\tiny \texttt{GET}\\[-1pt]\tiny \texttt{/health/live}} (17.2,-4.75);
+
+  % ================= UML 2.5 Diagram Frame =================
+  \umlframe{\textbf{dep} Kiến trúc triển khai hệ thống LockIn v1.0.0}
+\end{tikzpicture}

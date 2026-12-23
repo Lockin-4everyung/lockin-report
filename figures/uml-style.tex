@@ -1,0 +1,73 @@
+% ============================================================================
+% OMG UML 2.5 Notation for TikZ (adapted from obligo/report/figures/uml/uml-style.tex)
+% Compatible with both pdfLaTeX (T5) and Tectonic / XeLaTeX.
+% Every diagram uses a UML 2.5 Annex A frame with pentagon heading (dep, cmp).
+% ============================================================================
+\usetikzlibrary{arrows.meta,shapes.multipart,shapes.geometric,shapes.misc,positioning,fit,calc,backgrounds}
+
+\ifPDFTeX
+  \newcommand{\stereo}[1]{\guillemotleft #1\guillemotright}
+\else
+  \newcommand{\stereo}[1]{«#1»}
+\fi
+
+\tikzset{
+  uml/.style={font=\scriptsize\sffamily, line width=0.55pt, draw=black, text=black},
+  % ---- UML 2.5 edges ----
+  open arrow/.style={-{Straight Barb[length=1.7mm,width=2.6mm]}},
+  dep/.style={dashed, open arrow},
+  realize/.style={dashed, -{Triangle[open,length=2.4mm,width=2.8mm]}},
+  commpath/.style={line width=0.6pt},
+  % ---- UML 2.5 classifiers ----
+  umlcomp/.style={draw, fill=white, minimum width=2.6cm, minimum height=1.0cm, align=center, inner ysep=1.6mm, inner xsep=4.5mm},
+  umlart/.style={draw, fill=white, minimum width=2.4cm, minimum height=0.62cm, align=center, inner ysep=1.0mm, inner xsep=4.2mm},
+  umlnote/.style={draw, fill=white, align=left, inner sep=1.6mm, text width=#1},
+  umlnote/.default=4.2cm,
+  umllbl/.style={font=\scriptsize\sffamily, inner sep=0.8mm, fill=white, fill opacity=0.85, text opacity=1},
+}
+
+% 3D Node cube for Deployment Diagram: \umlnode{x1}{y1}{x2}{y2}{depth}{label}
+\newcommand{\umlnode}[6]{%
+  \draw[fill=white] (#1,#2) rectangle (#3,#4);
+  \draw[fill=white] (#1,#2) -- ++(#5,#5) -- ($(#3,#2)+(#5,#5)$) -- (#3,#2) -- cycle;
+  \draw[fill=white] (#3,#2) -- ($(#3,#2)+(#5,#5)$) -- ($(#3,#4)+(#5,#5)$) -- (#3,#4) -- cycle;
+  \node[anchor=north west, align=left, inner sep=1.6mm] at (#1,#2) {#6};
+}
+
+% Diagram frame with pentagon heading (UML 2.5 Annex A): \umlframe{\textbf{dep} Name}
+\newcommand{\umlframe}[1]{%
+  \coordinate (ufNW) at ($(current bounding box.north west)+(-3mm,9mm)$);
+  \coordinate (ufSE) at ($(current bounding box.south east)+(3mm,-3mm)$);
+  \draw[line width=0.65pt] (ufNW) rectangle (ufSE);
+  \node[anchor=north west, inner xsep=2mm, inner ysep=1.2mm, font=\scriptsize\sffamily] (ufH) at (ufNW) {#1};
+  \draw[line width=0.6pt] (ufH.south west) -- ($(ufH.south east)+(-2mm,0)$) -- ($(ufH.south east)+(0,2mm)$) -- (ufH.north east);
+}
+
+% Component icon (top-right corner of a component)
+\newcommand{\compicon}[1]{\compiconat{#1.north east}}
+\newcommand{\compiconat}[1]{%
+  \begin{scope}[shift={($(#1)+(-3.6mm,-2.5mm)$)}, line width=0.45pt]
+    \draw[fill=white] (0,-1.2mm) rectangle (2.4mm,1.2mm);
+    \draw[fill=white] (-0.65mm,0.28mm) rectangle (0.65mm,0.82mm);
+    \draw[fill=white] (-0.65mm,-0.82mm) rectangle (0.65mm,-0.28mm);
+  \end{scope}
+}
+
+% Artifact icon (folded document, top-right corner)
+\newcommand{\articon}[1]{%
+  \begin{scope}[shift={($(#1.north east)+(-3.4mm,-3.8mm)$)}, line width=0.45pt]
+    \draw[fill=white] (0,0) -- (0,2.7mm) -- (1.4mm,2.7mm) -- (2.1mm,2.0mm) -- (2.1mm,0) -- cycle;
+    \draw (1.4mm,2.7mm) -- (1.4mm,2.0mm) -- (2.1mm,2.0mm);
+  \end{scope}
+}
+
+% Folded corner for UML comment / note
+\newcommand{\umlnotecorner}[1]{%
+  \fill[white] ($(#1.north east)+(-2.2mm,0)$) -- ($(#1.north east)+(0.2mm,0.2mm)$) -- ($(#1.north east)+(0,-2.2mm)$) -- cycle;
+  \draw ($(#1.north east)+(-2.2mm,0)$) -- ($(#1.north east)+(-2.2mm,-2.2mm)$) -- ($(#1.north east)+(0,-2.2mm)$);
+  \draw ($(#1.north east)+(-2.2mm,0)$) -- ($(#1.north east)+(0,-2.2mm)$);
+}
+
+% Provided interface (ball) and required interface (socket, opening towards angle #2)
+\newcommand{\umlball}[1]{\draw[fill=white, line width=0.55pt] (#1) circle (1.2mm);}
+\newcommand{\umlsocket}[2]{\draw[line width=0.55pt] ($(#1)+(#2+90:1.95mm)$) arc (#2+90:#2+270:1.95mm);}

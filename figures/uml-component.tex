@@ -1,0 +1,54 @@
+% ============================================================================
+% UML 2.5 Component Diagram (cmp) - LockIn Mobile & Backend Components
+% Follows OMG UML 2.5: <<component>> with top-right component icons,
+% provided (ball) / required (socket) assembly connector, dashed open-arrow
+% dependencies, and Annex A pentagon frame.
+% ============================================================================
+\begin{tikzpicture}[uml]
+  % ================= TOP COMPOSITE: Lockin-FE =================
+  \draw[fill=white, line width=0.65pt] (0,0) rectangle (16.6,-5.4);
+  \node[anchor=north west, align=left, inner sep=2mm] at (0.1,-0.05) {\stereo{component} \textbf{Lockin-FE} {\tiny (Expo SDK 58 / React Native 0.88 / TypeScript)}};
+  \compiconat{16.6,0}
+
+  \node[umlcomp, minimum width=3.5cm, minimum height=1.25cm] (router) at (2.15,-2.0) {\stereo{component}\\Expo Router\\{\tiny Tabs, Detail, Deep Link}};
+  \node[umlcomp, minimum width=4.6cm, minimum height=1.25cm] (feat) at (7.3,-2.0) {\stereo{component}\\Feature Modules (7)\\{\tiny Auth, Schedule, Commitments,}\\{\tiny Invitations, Reminders, History, Profile}};
+  \node[umlcomp, minimum width=3.9cm, minimum height=1.25cm] (storage) at (13.4,-2.0) {\stereo{component}\\Local Persistence\\{\tiny SecureStore, AsyncStorage,}\\{\tiny expo-notifications}};
+  \node[umlcomp, minimum width=5.6cm, minimum height=1.15cm] (api) at (7.3,-4.35) {\stereo{component}\\API Client \& TanStack Query v5\\{\tiny OpenAPI Types, Idempotency-Key, NetInfo}};
+
+  \foreach \c in {router,feat,storage,api} {\compicon{\c}}
+
+  % Internal FE dependencies (dashed open arrow)
+  \draw[dep] (router.east) -- (feat.west);
+  \draw[dep] (feat.east) -- (storage.west);
+  \draw[dep] (feat.south) -- (api.north);
+  \draw[dep] (api.east) -| node[umllbl, right, pos=0.75] {\tiny token} (storage.south);
+
+  % ================= ASSEMBLY CONNECTOR: Ball & Socket (IRestApi) =================
+  \draw[line width=0.55pt] (7.3,-4.93) -- (7.3,-6.05);
+  \umlsocket{7.3,-6.25}{90}
+  \umlball{7.3,-6.25}
+  \draw[line width=0.55pt] (7.3,-6.37) -- (7.3,-7.4);
+  \node[umllbl, right] at (7.6,-6.25) {\textbf{IRestApi} {\tiny (\texttt{/api/v1/*}, OpenAPI 3.0, JSON)}};
+
+  % ================= BOTTOM COMPOSITE: lockin-backend =================
+  \draw[fill=white, line width=0.65pt] (0,-7.4) rectangle (16.6,-13.4);
+  \node[anchor=north west, align=left, inner sep=2mm] at (0.1,-7.45) {\stereo{component} \textbf{lockin-backend} {\tiny (NestJS 11 / Prisma 6 / TypeScript)}};
+  \compiconat{16.6,-7.4}
+
+  \node[umlcomp, minimum width=6.4cm, minimum height=1.1cm] (http) at (7.3,-8.9) {\stereo{component}\\HTTP Pipeline \& Global AuthGuard\\{\tiny Helmet, Throttler, ETag, X-Server-Time, Idempotency}};
+
+  \node[umlcomp, minimum width=4.7cm, minimum height=1.35cm] (dom) at (3.2,-11.7) {\stereo{component}\\Domain Write Modules\\{\tiny Auth, Users, Commitments,}\\{\tiny Invitations, Participation}};
+  \node[umlcomp, minimum width=4.3cm, minimum height=1.35cm] (cqrs) at (8.75,-11.7) {\stereo{component}\\ScheduleQueryService\\{\tiny CQRS Read, Cursor Pagination,}\\{\tiny ETag / 304 Not Modified}};
+  \node[umlcomp, minimum width=4.3cm, minimum height=1.35cm] (mail) at (14.0,-11.7) {\stereo{component}\\MailOutbox \& Prisma\\{\tiny Transactional Outbox,}\\{\tiny MailTransport Strategy, Sentry}};
+
+  \foreach \c in {http,dom,cqrs,mail} {\compicon{\c}}
+
+  % Internal BE dependencies (dashed open arrow)
+  \draw[dep] (http.south) -- (7.3,-10.2) -| (dom.north);
+  \draw[dep] (http.south) -- (7.3,-10.2) -| (cqrs.north);
+  \draw[dep] (dom.south) -- (3.2,-12.95) -| node[umllbl, above, pos=0.25] {\tiny Tx + Outbox / Prisma} (mail.south);
+  \draw[dep] (cqrs.east) -- node[umllbl, above] {\tiny read} (mail.west);
+
+  % ================= UML 2.5 Diagram Frame =================
+  \umlframe{\textbf{cmp} Kiến trúc thành phần phần mềm LockIn v1.0.0}
+\end{tikzpicture}

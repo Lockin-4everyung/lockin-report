@@ -1,48 +1,24 @@
 \section{Kiến trúc hệ thống và Triển khai kỹ thuật}
 \label{sec:architecture}
 
-\subsection{Sơ đồ kiến trúc tổng thể thực tế}
+\subsection{Sơ đồ kiến trúc tổng thể thực tế (UML 2.5)}
 
-Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client-Server tách biệt hoàn toàn}: ứng dụng di động Android (\texttt{Lockin-FE}) giao tiếp qua HTTPS/JSON với REST API tự phát triển (\texttt{lockin-backend}) triển khai trên Render (Singapore), lưu trữ trên Supabase PostgreSQL 17, gửi email giao dịch qua Mailjet HTTPS API v3.1 và giám sát lỗi tập trung qua Sentry. Hình~\ref{fig:system-arch} minh họa kiến trúc thực tế đang chạy trên môi trường production.
+Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client-Server tách biệt hoàn toàn}: ứng dụng di động Android (\texttt{Lockin-FE}) giao tiếp qua HTTPS/JSON với REST API tự phát triển (\texttt{lockin-backend}) triển khai trên Render (Singapore), lưu trữ trên Supabase PostgreSQL 17, gửi email giao dịch qua Mailjet HTTPS API v3.1 và giám sát lỗi tập trung qua Sentry.
+
+Hình~\ref{fig:system-arch} trình bày \textbf{Sơ đồ triển khai (UML 2.5 Deployment Diagram)} phản ánh đúng hạ tầng production hiện tại, và Hình~\ref{fig:component-arch} trình bày \textbf{Sơ đồ thành phần (UML 2.5 Component Diagram)} mô tả tổ chức module và giao diện kết nối giữa Mobile App và Backend.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[
-  node distance=1.0cm and 1.2cm,
-  box/.style={rectangle, draw=lockinBlue, fill=softBlue, rounded corners=4pt, text width=3.9cm, align=center, font=\small, inner sep=6pt, line width=0.8pt},
-  bebox/.style={rectangle, draw=hcmutBlue, fill=white, rounded corners=4pt, text width=5.6cm, align=center, font=\small, inner sep=6pt, line width=0.8pt},
-  ext/.style={rectangle, draw=gray!80, fill=softGray, rounded corners=4pt, text width=3.8cm, align=center, font=\small, inner sep=6pt, line width=0.7pt},
-  arr/.style={-{Stealth[length=2.5mm]}, line width=0.85pt, draw=hcmutBlue}
-]
-  % Mobile client
-  \node[box, text width=6.2cm] (client) {\textbf{Android 13+ APK (\texttt{Lockin-FE})}\\Expo SDK 58 · React Native 0.88 · TypeScript\\TanStack Query · SecureStore · Notifications};
-
-  % Backend container
-  \node[bebox, below=1.2cm of client] (pipeline) {\textbf{HTTP Pipeline (NestJS 11)}\\Helmet · CORS · Throttler · \texttt{X-Server-Time} · \texttt{ETag} · AuthGuard};
-  \node[bebox, below=0.6cm of pipeline] (modules) {\textbf{Domain Modules \& CQRS}\\Auth · Users · Commitments · Schedule · Invitations · Participation};
-  \node[bebox, below=0.6cm of modules] (infra) {\textbf{Reliability Layer}\\Idempotency (\texttt{pg\_advisory\_xact\_lock}) · Mail Outbox (\texttt{SKIP LOCKED})};
-
-  \begin{scope}[on background layer]
-    \node[draw=hcmutBlue, dashed, fill=softBlue!35, rounded corners=6pt, inner sep=10pt, fit=(pipeline)(modules)(infra), label={[font=\footnotesize\bfseries, color=hcmutBlue]above left:Render Web Service (Singapore)}] (render) {};
-  \end{scope}
-
-  % External services
-  \node[ext, below left=1.2cm and -1.6cm of infra] (db) {\textbf{Supabase PostgreSQL 17}\\Prisma 6 · Session Pooler\\(IPv4 :5432)};
-  \node[ext, below right=1.2cm and -1.6cm of infra] (mail) {\textbf{Mailjet Send API v3.1}\\HTTPS :443\\(OTP \& Email lời mời)};
-  \node[ext, right=1.0cm of pipeline, text width=3.4cm] (sentry) {\textbf{Sentry}\\Error Monitoring \&\\Tracing (20\% sample)};
-  \node[ext, right=1.0cm of infra, text width=3.4cm] (cron) {\textbf{Cron-job.org}\\Keep-Alive (10p)\\\texttt{GET /health/live}};
-
-  % Arrows
-  \draw[arr] (client) -- node[right, font=\footnotesize] {HTTPS/JSON + Bearer JWT + \texttt{Idempotency-Key}} (pipeline);
-  \draw[arr] (pipeline) -- (modules);
-  \draw[arr] (modules) -- (infra);
-  \draw[arr] (infra) -- node[left, font=\footnotesize] {SQL / Tx} (db);
-  \draw[arr] (infra) -- node[right, font=\footnotesize] {HTTPS :443} (mail);
-  \draw[arr] (pipeline.east) -- (sentry.west);
-  \draw[arr] (cron.west) -- (infra.east);
-\end{tikzpicture}
-\caption{Kiến trúc tổng thể thực tế của hệ thống LockIn v1.0.0 trên môi trường production}
+\resizebox{\linewidth}{!}{\input{figures/uml-deployment}}
+\caption{Sơ đồ triển khai (UML 2.5 Deployment Diagram) hệ thống LockIn v1.0.0 trên môi trường production}
 \label{fig:system-arch}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/uml-component}}
+\caption{Sơ đồ thành phần (UML 2.5 Component Diagram) của ứng dụng di động \texttt{Lockin-FE} và dịch vụ \texttt{lockin-backend}}
+\label{fig:component-arch}
 \end{figure}
 
 \subsection{Kiến trúc ứng dụng di động (\texttt{Lockin-FE})}
