@@ -15,20 +15,16 @@ Nhóm áp dụng chiến lược kiểm thử đa tầng trên cả Backend và 
   \item \textbf{Kiểm thử Ứng dụng di động (\texttt{Lockin-FE}):}
   \begin{itemize}
     \item \emph{Phân tích tĩnh:} Kiểm tra kiểu chặt chẽ \texttt{npm run typecheck} (TypeScript 5.9 strict mode + OpenAPI schema) và \texttt{npm run lint} (ESLint 9 / Expo Lint).
-    \item \emph{Automated Unit Tests (\texttt{npm test} - Jest / \texttt{jest-expo}):} Gồm \textbf{7 bộ test} kiểm tra logic nghiệp vụ cốt lõi: \texttt{commitments/domain.test.ts}, \texttt{schedule/domain.test.ts}, \texttt{invitations/parseInviteToken.test.ts}, \texttt{reminders/planReminder.test.ts}, \texttt{shared/api/client.test.ts}, \texttt{shared/api/mock/server.test.ts} và \texttt{shared/domain/errors.test.ts}.
+    \item \emph{Automated Unit Tests (\texttt{npm test} - Jest / \texttt{jest-expo}):} Gồm \textbf{7 bộ test với 40/40 test case đạt} (thời gian chạy \texttt{5,03 giây}, xác nhận tự động qua \href{https://github.com/Lockin-4everyung/Lockin-FE/actions/runs/51271230052}{GitHub Actions Mobile CI}): \texttt{commitments/domain.test.ts}, \texttt{schedule/domain.test.ts}, \texttt{invitations/parseInviteToken.test.ts}, \texttt{reminders/planReminder.test.ts}, \texttt{shared/api/client.test.ts}, \texttt{shared/api/mock/server.test.ts} và \texttt{shared/domain/errors.test.ts}.
     \item \emph{Kiểm thử thủ công với Mock Mode \& Thiết bị Android thật:} Kiểm thử các kịch bản đồng hồ cố định (15:20, 19:28, 19:45, 21:00), mô phỏng mất mạng bằng \texttt{adb shell svc wifi/data disable}, mô phỏng độ trễ server 8 giây (\texttt{EXPO\_PUBLIC\_MOCK\_DELAY\_MS=8000}) và chạy end-to-end trên điện thoại Android thật với backend production.
   \end{itemize}
 \end{enumerate}
-
-\todoBox[KẾT QUẢ CHẠY LỆNH \texttt{npm test} CỦA \texttt{Lockin-FE}]{%
-  Chạy \texttt{npm test} trong \texttt{Lockin-FE} và bổ sung số lượng test case cụ thể (ví dụ: \texttt{7/7 test suites, X/X tests passed}) kèm ảnh chụp kết quả CI / terminal vào tài liệu bằng chứng kiểm thử.%
-}
 
 \subsection{Triển khai Production, CI/CD và Quy trình phát hành APK}
 
 \begin{itemize}
   \item \textbf{Backend Production:} Triển khai tại \url{https://lockin-backend-mgme.onrender.com} (Swagger UI: \url{https://lockin-backend-mgme.onrender.com/api/docs}; health probes: \texttt{/health}, \texttt{/health/live}, \texttt{/health/ready}). Cơ sở dữ liệu PostgreSQL 17 đặt tại Supabase (Singapore) kết nối qua IPv4 Session Pooler (\texttt{:5432}).
-  \item \textbf{CI/CD tự động (\texttt{.github/workflows/ci.yml}):} Mọi Pull Request và push vào nhánh \texttt{main} của \texttt{lockin-backend} tự động chạy chuỗi: \texttt{format:check} $\rightarrow$ \texttt{build} $\rightarrow$ \texttt{prisma migrate deploy} (PostgreSQL 17 container) $\rightarrow$ \texttt{test:cov} (lưu artifact coverage) $\rightarrow$ \texttt{test:e2e}. Khi toàn bộ bước kiểm thử đạt trên \texttt{main}, GitHub Actions tự động gọi \texttt{RENDER\_DEPLOY\_HOOK\_URL} để triển khai bản mới.
+  \item \textbf{CI/CD tự động (\texttt{.github/workflows/ci.yml}):} Trên \texttt{lockin-backend}, mọi PR và push vào \texttt{main} tự động chạy chuỗi \texttt{format:check} $\rightarrow$ \texttt{build} $\rightarrow$ \texttt{prisma migrate deploy} (PostgreSQL 17 container) $\rightarrow$ \texttt{test:cov} $\rightarrow$ \texttt{test:e2e} rồi kích hoạt \texttt{RENDER\_DEPLOY\_HOOK\_URL}. Trên \texttt{Lockin-FE}, workflow \textbf{Mobile CI} tự động chạy \texttt{npm ci} $\rightarrow$ \texttt{npm run lint} $\rightarrow$ \texttt{npm run typecheck} $\rightarrow$ \texttt{npm test} trên Node.js 24.
   \item \textbf{Đóng gói \& Phát hành Android APK:} Bản release \texttt{v1.0.0} được build bằng \texttt{npm run build:apk} (Expo Prebuild Android + Gradle \texttt{assembleRelease}), cấu hình mặc định kết nối backend production (\texttt{EXPO\_PUBLIC\_MOCK=0}), tương thích Android 13 (API Level 33) trở lên và phát hành công khai tại \href{https://github.com/Lockin-4everyung/Lockin-FE/releases/tag/v1.0.0}{GitHub Releases v1.0.0}.
 \end{itemize}
 
