@@ -2,7 +2,14 @@
 
 \subsection{Các luồng người dùng chính và giao diện triển khai}
 
-Ứng dụng giữ thiết kế tối giản xoay quanh \textbf{4 luồng cốt lõi} của một buổi học: (1) Đăng nhập Email OTP $\rightarrow$ (2) Tạo buổi \& gửi lời mời cho 1-3 bạn $\rightarrow$ (3) Nhận lời mời qua email / link mời hoặc tab Lịch $\rightarrow$ (4) Điểm danh theo khung giờ, theo dõi tiến độ nhóm và tự báo kết quả vào Lịch sử. Hình~\ref{fig:ux-screens} và Hình~\ref{fig:ux-mobile-states} minh họa \textbf{8 ảnh chụp màn hình thật từ điện thoại Android chạy bản APK v1.0.0} (đã ẩn thông tin email cá nhân).
+Ứng dụng giữ thiết kế tối giản xoay quanh \textbf{4 luồng cốt lõi} của một buổi học:
+\begin{enumerate}
+  \item Đăng nhập không mật khẩu bằng Email OTP 6 số.
+  \item Tạo buổi học và gửi lời mời cho 1-3 bạn quen qua email hoặc đường link mời.
+  \item Nhận lời mời qua email, đường link mời hoặc trực tiếp tại mục \emph{Chờ bạn trả lời} trên tab Lịch.
+  \item Điểm danh theo khung giờ, theo dõi tiến độ nhóm và tự báo kết quả lưu vào tab Lịch sử.
+\end{enumerate}
+Hình~\ref{fig:ux-screens} và Hình~\ref{fig:ux-mobile-states} minh họa \textbf{8 ảnh chụp màn hình thật từ điện thoại Android chạy bản APK v1.0.0}.
 
 \begin{figure}[H]
 \centering
@@ -58,7 +65,7 @@
   \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/screen-ho-so.png}}
   \caption{Hồ sơ \& Nhắc giờ}
 \end{subfigure}
-\caption{Email giao dịch Mailjet, thông báo cục bộ Android 13+, Lịch sử và Hồ sơ (đã che email cá nhân)}
+\caption{Email giao dịch Mailjet, thông báo cục bộ Android 13+, Lịch sử và Hồ sơ}
 \label{fig:ux-mobile-states}
 \end{figure}
 
