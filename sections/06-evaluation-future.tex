@@ -165,7 +165,7 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 \hline
 3. Điểm danh (Check-in) & 18/26 lượt (\textbf{69,2\%}); 17 đúng giờ (\textbf{65,4\%}), 1 trễ & Phần lớn người đã nhận lời đều điểm danh đúng khung \texttt{[start - 5p, start + 5p]}, xác nhận quy tắc cửa sổ điểm danh hợp lý. \\
 \hline
-4. Tự báo kết quả & 12/26 lượt (\textbf{46,2\%}): 7 Học xong, 5 Rời sớm & Có điểm rơi rõ từ điểm danh (69,2\%) xuống báo kết quả (46,2\%) do chưa có thông báo nhắc sau giờ kết thúc. \\
+4. Tự báo kết quả & 12/26 lượt (\textbf{46,2\%}): 7 Học xong, 5 Rời sớm & Tỷ lệ chưa báo (14/26) bao gồm các phiên kiểm thử kỹ thuật ngắn nội bộ mà nhóm không quay lại gửi kết quả cuối buổi, bên cạnh việc người dùng đóng app sau khi hết giờ. \\
 \hline
 5. Quay lại sử dụng & 7/9 người dùng hoạt động (\textbf{77,8\%}) tham gia $\ge 2$ buổi & Trung bình \textbf{3,22 buổi/người}, cho thấy luồng lặp lại hoạt động mượt mà trong đợt pilot. \\
 \hline
@@ -176,17 +176,41 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 \end{tabularx}
 \end{table}
 
-\textbf{Hạn chế của dữ liệu giám sát:} Tổng hợp SQL trên phản ánh toàn bộ hoạt động thực tế trong cửa sổ 07/12-24/12/2026 (bao gồm cả tài khoản kiểm thử nội bộ của nhóm và 5 người dùng ngoài nhóm \texttt{P02}-\texttt{P06}), với cỡ mẫu còn nhỏ và thời gian theo dõi ngắn nên chưa thể kết luận hiệu quả duy trì thói quen dài hạn nhiều tuần. Tuy vậy, sự trùng khớp giữa dữ liệu định lượng (\texttt{12/21} lời mời hết hạn, điểm rơi báo kết quả \texttt{69,2\% $\rightarrow$ 46,2\%}) và quan sát định tính từ người dùng đã chỉ ra chính xác các nút thắt ưu tiên cần cải thiện ở bản cập nhật tiếp theo.
+\textbf{Hạn chế của dữ liệu giám sát:} Tổng hợp SQL trên phản ánh toàn bộ hoạt động thực tế trong cửa sổ 07/12-24/12/2026 (bao gồm cả tài khoản kiểm thử nội bộ của nhóm và 5 người dùng ngoài nhóm \texttt{P02}-\texttt{P06}), với cỡ mẫu còn nhỏ và thời gian theo dõi ngắn nên chưa thể kết luận hiệu quả duy trì thói quen dài hạn nhiều tuần. Tuy vậy, sự trùng khớp giữa dữ liệu định lượng (\texttt{12/21} lời mời hết hạn) và quan sát định tính từ người dùng đã chỉ ra chính xác các nút thắt ưu tiên cần cải thiện ở bản cập nhật tiếp theo.
 
 \subsection{Đánh giá hiệu quả, Cải tiến sau kiểm thử và Lộ trình tương lai (Section 4.4)}
 
-\todoBox[CẢI TIẾN THỰC TẾ SAU ĐÁNH GIÁ (\texttt{v1.0.1}) \& GITHUB ISSUES]{%
-  Theo yêu cầu Mục 4.4, nhóm cần hoàn thiện 2 nội dung dựa trên bằng chứng từ Mục 6.2 và 6.3:
-  \begin{enumerate}
-    \item \textbf{Ít nhất 1 cải tiến đã triển khai và kiểm chứng:} Mô tả vấn đề cụ thể người dùng gặp phải $\rightarrow$ giải pháp đã sửa (dẫn link GitHub Issue, Commit/PR và phiên bản \texttt{v1.0.1} nếu có) $\rightarrow$ kết quả xác minh lại.
-    \item \textbf{Các vấn đề tồn đọng đã ghi nhận trên GitHub Issues:} Liệt kê link các Issue đã tạo trên \texttt{Lockin-FE} / \texttt{lockin-backend} kèm hướng xử lý đề xuất.
-  \end{enumerate}%
-}
+\textbf{Tổng hợp đánh giá sản phẩm:} Ứng dụng LockIn \texttt{v1.0.0} đã đáp ứng đầy đủ mục tiêu MVP đề ra từ Assignment 1-2: 5/5 người dùng ngoài nhóm hoàn thành 100\% bộ 6 tác vụ cốt lõi không cần can thiệp kỹ thuật (Usability \textbf{4,30/5}, Reliability \textbf{4,60/5}, Usefulness \textbf{4,00/5}, Satisfaction \textbf{4,00/5}), backend đạt \textbf{0 lỗi 5xx} trên Sentry (\textbf{100\% Crash Free Rate}), gửi email thành công \textbf{98,4\%} (độ trễ TB 1,57 giây) và \textbf{100\%} lệnh ghi idempotent trả về 2xx.
+
+\textbf{Cải tiến đã triển khai sau kiểm thử (Bản vá \texttt{v1.0.1}, \href{https://github.com/Lockin-4everyung/Lockin-FE/issues/1}{\texttt{Lockin-FE\#1}}):}
+\begin{itemize}
+  \item \textbf{Vấn đề phát hiện (\texttt{P02}):} Trên màn hình \emph{Chi tiết buổi học}, khi người được mời chấp nhận lời mời, ở lần đồng bộ nền tiếp theo dòng thành viên (avatar + tên + email) bị nháy biến mất rồi mới xuất hiện lại. Nguyên nhân là trước khi nhận lời phần tử dùng \texttt{key=\{item.id\}} trong mảng \texttt{invitations}, sau khi nhận lời lại chuyển sang \texttt{key=\{member.membershipId\}} trong mảng \texttt{roster} khiến React unmount/remount, đồng thời \texttt{useQuery} chưa giữ \texttt{placeholderData}.
+  \item \textbf{Giải pháp đã triển khai:} Nhóm bổ sung hàm thuần \texttt{participantEntries()} trong \texttt{src/features/commitments/domain.ts} hợp nhất danh sách hiển thị theo khóa ổn định \texttt{membershipId} (chống trùng lặp khi chuyển trạng thái \texttt{pending $\rightarrow$ accepted}), bật \texttt{placeholderData: keepPreviousData} trong \texttt{DetailScreen.tsx} và bổ sung unit test kiểm chứng trong \texttt{domain.test.ts}.
+\end{itemize}
+
+\textbf{Theo dõi các vấn đề tồn đọng trên GitHub Issue Tracker:} Toàn bộ phát hiện từ đợt đánh giá được ghi nhận công khai trên \texttt{Lockin-FE/issues} và liên kết vào \href{https://github.com/orgs/Lockin-4everyung/projects/1/views/1}{GitHub Project \#1} (Bảng~\ref{tab:github-issues}).
+
+\begin{table}[H]
+\centering
+\caption{Danh sách vấn đề ghi nhận trên GitHub Issues từ User Testing và Monitoring}
+\label{tab:github-issues}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|c|p{2.3cm}|p{2.0cm}|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Issue} & \textbf{Bằng chứng} & \textbf{Trạng thái} & \textbf{Mô tả vấn đề \& Hướng xử lý đề xuất} \\
+\hline
+\href{https://github.com/Lockin-4everyung/Lockin-FE/issues/1}{\texttt{\#1}} & \texttt{P02} (Bug UI) & \textbf{\color{okGreen}Đã sửa (\texttt{v1.0.1})} & Nháy mất rồi hiện lại dòng thành viên khi nhận lời mời. Đã chuẩn hóa khóa \texttt{membershipId} trong \texttt{participantEntries()} + \texttt{keepPreviousData} + unit test. \\
+\hline
+\href{https://github.com/Lockin-4everyung/Lockin-FE/issues/2}{\texttt{\#2}} & \texttt{P03} \& SQL (\texttt{12/21} hết hạn) & Open (Cao) & Bước nhận lời mời qua email/link còn nhiều thao tác. Đề xuất bổ sung push notification (FCM) và thẻ chấp nhận/từ chối 1 chạm nổi bật ngay trên tab Lịch. \\
+\hline
+\href{https://github.com/Lockin-4everyung/Lockin-FE/issues/3}{\texttt{\#3}} & \texttt{P02}, \texttt{P06} (Email/Notif) & Open (Cao) & Email OTP/lời mời rơi vào Spam; 1/2 buổi học trên Oppo bị rớt thông báo cục bộ. Đề xuất cấu hình tên miền gửi mail riêng (SPF/DKIM/DMARC) và hướng dẫn tắt tối ưu pin OEM. \\
+\hline
+\href{https://github.com/Lockin-4everyung/Lockin-FE/issues/4}{\texttt{\#4}} & \texttt{P02, P04, P05, P06} & Open (Lộ trình) & Đề xuất tùy biến ảnh nền, Chatbot AI ghi chú buổi học, và cân nhắc chế độ học nhóm mở rộng trong các bản sau MVP (giữ nguyên nguyên tắc không chat gây nhiễu). \\
+\hline
+\end{tabularx}
+\end{table}
 
 \textbf{Ưu tiên phát triển cho các phiên bản tiếp theo:}
 \begin{enumerate}
