@@ -70,7 +70,7 @@
   \item \textbf{Mạng chập chờn \& Offline:} Tích hợp \texttt{NetInfo} và \texttt{OfflineBanner} báo trạng thái mất kết nối, giữ nguyên lịch đã cache từ TanStack Query để người dùng vẫn xem được giờ học, đồng thời hiển thị sheet \emph{``Gửi không được''} kèm nút thử lại an toàn bằng \texttt{Idempotency-Key} khi gửi thao tác lúc rớt mạng.
   \item \textbf{Trạng thái rỗng (Empty) \& Lỗi (Error):} Chuẩn hóa qua component \texttt{StateView} (ví dụ: lịch trống, lịch sử chưa có buổi nào, link buổi học không tồn tại \texttt{/commitments/999}, sai mã OTP).
   \item \textbf{Quyền thiết bị \& Thông báo:} Xin quyền thông báo Android một cách ngữ cảnh khi bật nhắc trước 10 phút trong mục Hồ sơ; nếu người dùng từ chối quyền, ứng dụng không bị lỗi mà vẫn hoạt động bình thường với lịch trong app.
-  \item \textbf{Điều hướng \& Bàn phím Android:} Xử lý sự kiện quay lại hệ thống của Android (system back qua cử chỉ vuốt hoặc thanh điều hướng) để quay về màn hình chính (\texttt{useHomeOnBack}), căn chỉnh vùng an toàn (\texttt{react-native-safe-area-context}) và chỉnh sheet tránh bàn phím che nút hành động (commit \texttt{81f4bba}).
+  \item \textbf{Điều hướng \& Bàn phím Android:} Xử lý thao tác vuốt/bấm quay lại (Back) của Android để về màn hình chính (\texttt{useHomeOnBack}), căn chỉnh vùng an toàn (\texttt{react-native-safe-area-context}) và chỉnh sheet tránh bàn phím che nút hành động (commit \texttt{81f4bba}).
 \end{itemize}
 
 \subsection{Khác biệt đáng chú ý giữa thiết kế Figma (Assignment 2) và bản triển khai Android v1.0.0}
@@ -89,7 +89,7 @@ Màn hình khóa (Live Activity) & Minh họa widget Live Activity đếm giờ 
 \hline
 Xử lý độ trễ mạng \& Offline & Thiết kế chủ yếu cho luồng lý tưởng (happy path). & Bổ sung \texttt{OfflineBanner}, thông báo khởi động server Render và sheet thử lại lỗi mạng để tăng độ tin cậy thực tế. \\
 \hline
-Tương tác Android & Dựa trên chuẩn điều hướng iOS (swipe back, modal sheet). & Tinh chỉnh thứ tự nút trên sheet nhắc giờ, xử lý bàn phím Android không che form và hỗ trợ điều hướng quay lại hệ thống (system back) của Android. \\
+Tương tác Android & Dựa trên chuẩn điều hướng iOS (swipe back, modal sheet). & Tinh chỉnh thứ tự nút trên sheet nhắc giờ, xử lý bàn phím Android không che form và hỗ trợ thao tác vuốt/bấm quay lại (Back) của Android. \\
 \hline
 Thành viên rút lui & Chưa thể hiện đầy đủ trạng thái sau khi đổi giờ. & Bổ sung hiển thị rõ thành viên đã rút lui (\emph{withdrawn}) sau kiểm thử máy thật (commit \texttt{960108b}). \\
 \hline
