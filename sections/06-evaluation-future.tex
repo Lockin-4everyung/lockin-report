@@ -13,11 +13,11 @@
 
 Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 người dùng ngoài nhóm} (sinh viên sử dụng thiết bị Android cá nhân, mục tiêu Android 13+ và kiểm tra thêm tương thích ngược Android 12 trên \texttt{P03}), yêu cầu người tham gia trực tiếp cài đặt \texttt{LockIn.apk} và thực hiện 6 nhiệm vụ đại diện (\texttt{T1}: Cài đặt \& đăng nhập OTP; \texttt{T2}: Tạo buổi \& mời bạn; \texttt{T3}: Nhận lời mời; \texttt{T4}: Điểm danh; \texttt{T5}: Báo kết quả \& xem Lịch sử; \texttt{T6}: Bật nhắc giờ \& Hồ sơ), sau đó điền phiếu khảo sát ẩn danh qua Google Form và phỏng vấn nhanh 3-5 phút.
 
-Trong hai ngày \textbf{22-23/12/2026}, nhóm đã thu thập được \textbf{5 phiên kiểm thử hợp lệ} (\texttt{P02} đến \texttt{P06}) trên 5 thiết bị Android thực tế khác nhau (đã lọc loại 1 phản hồi spam không hợp lệ ghi thiết bị iPhone X vốn không thể cài đặt tệp APK). Kết quả tổng hợp từ Google Form và bảng quan sát \texttt{03-observation-and-results-log}:
+Trong hai ngày \textbf{22-23/12/2026}, nhóm đã thực hiện \textbf{5 phiên kiểm thử hợp lệ} (\texttt{P02} đến \texttt{P06}) trên 5 thiết bị Android thực tế khác nhau, đồng thời lọc bỏ 1 phản hồi spam không hợp lệ (ghi thiết bị iPhone X vốn không thể cài đặt tệp APK). Kết quả tổng hợp từ Google Form và bảng quan sát \texttt{03-observation-and-results-log} cho thấy:
 \begin{itemize}
-  \item \textbf{Tỷ lệ hoàn thành tác vụ:} \textbf{30/30 lượt tác vụ (100\%)} đều hoàn thành, trong đó \textbf{24/30} đạt dễ dàng và \textbf{6/30} hoàn thành nhưng hơi vướng (chủ yếu ở \texttt{T2-T3} do email OTP/lời mời rơi vào thư mục Spam hoặc người dùng phải mở email để lấy liên kết).
-  \item \textbf{Điểm đánh giá trung bình (thang 1-5, $N=5$):} Độ dễ sử dụng (\textbf{Usability}) đạt \textbf{4,30/5}; Độ ổn định (\textbf{Reliability}) đạt \textbf{4,60/5} (không ghi nhận crash); Mức hữu ích (\textbf{Usefulness}) đạt \textbf{4,00/5}; Mức hài lòng chung (\textbf{Satisfaction}) đạt \textbf{4,00/5}.
-  \item \textbf{Các vấn đề thực tế \& đề xuất nổi bật:} (1) Email OTP/lời mời đôi lúc rơi vào Spam hoặc nhận chậm (\texttt{P02}, \texttt{P06}); (2) Quy trình chấp nhận lời mời qua email/dán link còn nhiều bước, cần màn hình nhận/từ chối trực tiếp trong app (\texttt{P03}); (3) Lỗi nhấp nháy UI avatar/tên/email thành viên khi vừa nhận lời mời (\texttt{P02}); (4) Một buổi học chưa hiện thông báo nhắc giờ trên thiết bị Oppo (\texttt{P06}); (5) Đề xuất tùy biến hình nền (\texttt{P02}, \texttt{P05}), gọi/học qua video (\texttt{P04}) và ghép bạn học ngẫu nhiên (\texttt{P06}).
+  \item \textbf{Tỷ lệ hoàn thành tác vụ:} Cả 5 người tham gia đều hoàn thành trọn vẹn 6 tác vụ, đạt \textbf{30 trên 30 lượt (100\%)}. Trong đó, 24 lượt thực hiện suôn sẻ ngay lần đầu và 6 lượt có chút vướng mắc ở các bước \texttt{T1-T3}, chủ yếu do email OTP/lời mời rơi vào thư mục Spam hoặc người dùng phải mở email để lấy đường link mời.
+  \item \textbf{Mức độ hài lòng (thang điểm 1-5, trung bình trên 5 người):} Độ dễ sử dụng (\textbf{Usability}) đạt \textbf{4,30/5}; độ ổn định (\textbf{Reliability}) đạt \textbf{4,60/5} và không ghi nhận trường hợp sập ứng dụng (crash); mức độ hữu ích (\textbf{Usefulness}) và sự hài lòng chung (\textbf{Satisfaction}) cùng đạt \textbf{4,00/5}.
+  \item \textbf{Các vấn đề thực tế và đề xuất từ người dùng:} Người tham gia phản ánh một số điểm cần cải thiện gồm: email OTP và lời mời đôi lúc rơi vào thư mục Spam hoặc đến hơi chậm (\texttt{P02}, \texttt{P06}); thao tác mở email để dán đường link mời còn nhiều bước, nên nổi bật màn hình chấp nhận trực tiếp trong ứng dụng (\texttt{P03}); dòng thông tin thành viên bị nháy biến mất rồi hiện lại khi người được mời vừa nhận lời (\texttt{P02}); và 1 trong 2 buổi học trên máy Oppo chưa hiện thông báo nhắc giờ (\texttt{P06}). Về mở rộng tính năng, người dùng đề xuất tùy chỉnh ảnh nền (\texttt{P02}, \texttt{P05}), gọi/học qua video (\texttt{P04}) và ghép bạn học ngẫu nhiên (\texttt{P06}).
 \end{itemize}
 
 \begin{table}[H]
@@ -159,19 +159,19 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 \rowcolor{softBlue}
 \textbf{Nhóm chỉ số} & \textbf{Giá trị đo thực tế} & \textbf{Diễn giải \& Kết nối bằng chứng} \\
 \hline
-1. Tạo \& vòng đời buổi học & 11 tài khoản; 22 buổi tạo (19 kết thúc, 3 hủy, 3 đổi lịch) & Thời lượng trung bình 112,7 phút/buổi; các thao tác sửa/hủy thực sự được sử dụng trong thực tế. \\
+1. Tạo \& vòng đời buổi học & 11 tài khoản; 22 buổi học đã tạo (19 buổi kết thúc, 3 buổi hủy, 3 buổi đổi lịch) & Thời lượng trung bình đạt 112,7 phút mỗi buổi; các thao tác sửa và hủy lịch đều được người dùng sử dụng thực tế. \\
 \hline
-2. Lời mời \& RSVP & 21 lời mời: 7 nhận (33,3\%), 2 từ chối, 12 hết hạn & Tỷ lệ phản hồi RSVP đạt \textbf{42,9\%} (trung vị chỉ \textbf{3,1 phút} khi đã mở). Tỷ lệ hết hạn cao (12/21) khớp trực tiếp với phản ánh email rơi vào Spam (\texttt{P02}) và bước lấy link phức tạp (\texttt{P03}). \\
+2. Lời mời \& RSVP & 21 lời mời hợp lệ: 7 nhận lời (33,3\%), 2 từ chối, 12 hết hạn & Tỷ lệ phản hồi RSVP đạt \textbf{42,9\%}; khi người được mời đã mở xem thì thời gian phản hồi trung vị chỉ \textbf{3,1 phút}. Tỷ lệ hết hạn cao (12/21) trùng khớp trực tiếp với phản ánh email rơi vào Spam (\texttt{P02}) và bước lấy link phức tạp (\texttt{P03}). \\
 \hline
-3. Điểm danh (Check-in) & 18/26 lượt (\textbf{69,2\%}); 17 đúng giờ (\textbf{65,4\%}), 1 trễ & Phần lớn người đã nhận lời đều điểm danh đúng khung \texttt{[start - 5p, start + 5p]}, xác nhận quy tắc cửa sổ điểm danh hợp lý. \\
+3. Điểm danh (Check-in) & 18 trên 26 lượt tham gia đã điểm danh (\textbf{69,2\%}): 17 đúng giờ (\textbf{65,4\%}), 1 trễ & Phần lớn người đã nhận lời đều điểm danh đúng khung \texttt{[start - 5p, start + 5p]}, cho thấy quy tắc cửa sổ điểm danh phù hợp với thực tế. \\
 \hline
-4. Tự báo kết quả & 12/26 lượt (\textbf{46,2\%}): 7 Học xong, 5 Rời sớm & Tỷ lệ chưa báo (14/26) bao gồm các phiên kiểm thử kỹ thuật ngắn nội bộ mà nhóm không quay lại gửi kết quả cuối buổi, bên cạnh việc người dùng đóng app sau khi hết giờ. \\
+4. Tự báo kết quả & 12 trên 26 lượt có báo kết quả (\textbf{46,2\%}): 7 Học xong, 5 Rời sớm & 14 lượt chưa báo kết quả bao gồm các phiên kiểm thử kỹ thuật ngắn nội bộ mà nhóm không quay lại bấm báo cuối buổi, bên cạnh việc người dùng đóng app sau khi hết giờ. \\
 \hline
-5. Quay lại sử dụng & 7/9 người dùng hoạt động (\textbf{77,8\%}) tham gia $\ge 2$ buổi & Trung bình \textbf{3,22 buổi/người}, cho thấy luồng lặp lại hoạt động mượt mà trong đợt pilot. \\
+5. Quay lại sử dụng & 7 trên 9 người dùng hoạt động (\textbf{77,8\%}) tham gia từ 2 buổi trở lên & Trung bình mỗi người dùng hoạt động tham gia \textbf{3,22 buổi}, cho thấy luồng sử dụng lặp lại vận hành ổn định trong đợt pilot. \\
 \hline
-6. Độ tin cậy Mail Outbox & \textbf{61/62 email} gửi thành công (\textbf{98,4\%}); 0 pending & Độ trễ gửi trung bình chỉ \textbf{1,57 giây} (1,06 lần thử/email); 1 email \texttt{failed} duy nhất thuộc đợt thử SMTP trước PR \#16 (Mailjet HTTPS). \\
+6. Độ tin cậy Mail Outbox & \textbf{61 trên 62 email} gửi thành công (\textbf{98,4\%}); không có email kẹt & Độ trễ gửi trung bình chỉ \textbf{1,57 giây} (1,06 lần thử mỗi email); duy nhất 1 email lỗi phát sinh ở đợt thử SMTP trước khi chuyển sang Mailjet HTTPS (PR \#16). \\
 \hline
-7. Lệnh Idempotency & \textbf{71/71 lệnh ghi} (\textbf{100\%}) trả về mã \texttt{2xx} & Gồm 22 tạo buổi, 18 điểm danh, 12 báo kết quả, 10 RSVP, 3 sửa, 3 hủy, 2 gửi lại mời, 1 rút lui - không có lỗi trùng lặp giao dịch. \\
+7. Lệnh Idempotency & \textbf{71 trên 71 lệnh ghi} (\textbf{100\%}) trả về mã \texttt{2xx} & Bao gồm 22 lệnh tạo buổi, 18 điểm danh, 12 báo kết quả, 10 phản hồi lời mời, 3 sửa buổi, 3 hủy buổi, 2 gửi lại lời mời và 1 rút lui; không xảy ra trùng lặp giao dịch. \\
 \hline
 \end{tabularx}
 \end{table}
