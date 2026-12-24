@@ -4,7 +4,7 @@
 
 Nhóm \textbf{L02\_4everYung} tổ chức toàn bộ mã nguồn và tài liệu trong GitHub Organization \href{https://github.com/Lockin-4everyung}{\texttt{Lockin-4everyung}} gồm 4 repository tách biệt theo trách nhiệm: \texttt{lockin-mobile} (tài liệu nghiên cứu \& kế hoạch Assignment 1), \texttt{lockin-backend} (REST API \& Prisma), \texttt{Lockin-FE} (ứng dụng Android Expo/React Native) và \texttt{lockin-landing-page} (trang giới thiệu \& phát hành).
 
-Quy trình làm việc sử dụng nhánh tính năng (\emph{feature branches}), Pull Request có kiểm tra CI tự động trên \texttt{lockin-backend} (PR \#1-\#19), chuẩn hóa commit theo ngữ nghĩa (\texttt{feat:}, \texttt{fix:}, \texttt{build:}) trên \texttt{Lockin-FE} và gắn thẻ phát hành \texttt{v1.0.0} gắn liền với tệp \texttt{LockIn.apk}.
+Quy trình làm việc sử dụng nhánh tính năng (\emph{feature branches}), Pull Request có kiểm tra CI tự động trên \texttt{lockin-backend} (PR \#1-\#20) và \texttt{Lockin-FE} (PR \#5 cho bản vá \texttt{v1.0.1}), chuẩn hóa commit theo ngữ nghĩa (\texttt{feat:}, \texttt{fix:}, \texttt{build:}) và gắn thẻ phát hành \texttt{v1.0.0} gắn liền với tệp \texttt{LockIn.apk}.
 
 \begin{table}[H]
 \centering
@@ -20,7 +20,7 @@ Hà Cao Đức Minh & \texttt{@DucMinh2211} & Team Lead; điều phối tiến �
 \hline
 Ngô Thanh Hùng & \texttt{@Hungg101} & Thiết kế UI/UX (Figma, Behance); phát triển trọn bộ ứng dụng Android \texttt{Lockin-FE} (7 module, mock mode, offline/warm-up, 7 Jest suites), test máy thật và đóng gói Release APK \texttt{v1.0.0}. & 25\% \\
 \hline
-Phan Huy Quang Minh & \texttt{@minhphan-hcmut} & Thiết kế \& triển khai toàn bộ \texttt{lockin-backend} (NestJS 11, Prisma 6, Mailjet Outbox, Sentry, CI/CD GitHub Actions, 93.19\% unit coverage + E2E), triển khai production trên Render \& Supabase. & 25\% \\
+Phan Huy Quang Minh & \texttt{@minhphan-hcmut} & Thiết kế \& triển khai toàn bộ \texttt{lockin-backend} (NestJS 11, Prisma 6, Mailjet Outbox, Sentry, CI/CD GitHub Actions, 93,19\% unit coverage + E2E), triển khai production trên Render \& Supabase. & 25\% \\
 \hline
 Huy Nguyễn & \texttt{@huynguyen1234567890} & Tổ chức kiểm thử người dùng thực tế ($\ge$ 5 người), tổng hợp \& phân tích dữ liệu khảo sát, trích xuất chỉ số sử dụng và đồng soạn thảo báo cáo cuối kỳ. & 25\% \\
 \hline
@@ -52,11 +52,11 @@ Theo quy định tại Mục 5 của đề bài, nhóm phân loại mức độ 
 \hline
 Kiến trúc Backend \& DB Schema & Gemini (Antigravity) - \textbf{L1} & Gợi ý mô hình quan hệ, đánh đổi giữa Supabase RPC và NestJS REST API. & Quyết định chuyển sang NestJS 11 + Prisma 6 + PostgreSQL 17; kiểm chứng ràng buộc \& migration cục bộ. & Minh Phan \\
 \hline
-Các module API Backend, Mail Outbox \& CI/Sentry & Gemini (Antigravity) - \textbf{L2} & Hỗ trợ soạn khung module, repository, Mailjet HTTPS transport, Jest test và CI/CD. & Đối chiếu chặt quy tắc LockIn (A1-A2), review PR \#1-\#16, đạt 93.19\% line coverage và pass E2E trên PostgreSQL 17. & Minh Phan \\
+Các module API Backend, Mail Outbox \& CI/Sentry & Gemini (Antigravity) - \textbf{L2} & Hỗ trợ soạn khung module, repository, Mailjet HTTPS transport, Jest test và CI/CD. & Đối chiếu chặt quy tắc LockIn (A1-A2), review PR \#1-\#20, đạt 93,19\% line coverage và pass E2E trên PostgreSQL 17. & Minh Phan \\
 \hline
 Triển khai Production (Render, Supabase, Mailjet, Sentry) & Không - \textbf{L0} & Không. & Tự khởi tạo dịch vụ, cấu hình biến môi trường/bí mật ngoài Git và chạy smoke test thực tế. & Minh Phan \\
 \hline
-Ứng dụng Android (\texttt{Lockin-FE}) & Claude Code (Anthropic) - \textbf{L2} & Hỗ trợ khung Expo Router, API client, mock server và các bộ unit test ban đầu. & Căn chỉnh toàn bộ UI/UX theo Figma (A2), kiểm thử 7 Jest suites (40/40 passed), test máy Android thật, sửa 6 lỗi (commit \texttt{960108b}) và build APK \texttt{v1.0.0}. & Hùng \\
+Ứng dụng Android (\texttt{Lockin-FE}) & Claude Code (Anthropic) - \textbf{L2} & Hỗ trợ khung Expo Router, API client, mock server và các bộ unit test ban đầu. & Căn chỉnh toàn bộ UI/UX theo Figma (A2), kiểm thử 7 Jest suites (41/41 passed), test máy Android thật, sửa 6 lỗi (commit \texttt{960108b}) và build APK \texttt{v1.0.0}. & Hùng \\
 \hline
 Landing Page (bản cập nhật v1.0.0) \& Poster A0 & Gemini (Antigravity) - \textbf{L2} & Soạn mục hướng dẫn cài đặt, kênh phản hồi trên landing page và bố cục HTML/CSS xuất Poster A0. & Rà soát nội dung, link tải APK, mã QR, tính nhất quán thương hiệu và xuất bản GitHub Pages. & Đức Minh, Hùng \\
 \hline

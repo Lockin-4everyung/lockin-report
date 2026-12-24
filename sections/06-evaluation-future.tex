@@ -11,7 +11,7 @@
 
 \subsection{Kiểm thử người dùng và Thu thập phản hồi (Section 4.2 \& 4.5)}
 
-Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 người dùng ngoài nhóm} (sinh viên sử dụng Android 13+), yêu cầu người tham gia trực tiếp cài đặt \texttt{LockIn.apk} và thực hiện 6 nhiệm vụ đại diện (\texttt{T1}: Cài đặt \& đăng nhập OTP; \texttt{T2}: Tạo buổi \& mời bạn; \texttt{T3}: Nhận lời mời; \texttt{T4}: Điểm danh; \texttt{T5}: Báo kết quả \& xem Lịch sử; \texttt{T6}: Bật nhắc giờ \& Hồ sơ), sau đó điền phiếu khảo sát ẩn danh qua Google Form và phỏng vấn nhanh 3-5 phút.
+Nhóm xây dựng quy trình kiểm thử có cấu trúc cho \textbf{$\ge$ 5 người dùng ngoài nhóm} (sinh viên sử dụng thiết bị Android cá nhân, mục tiêu Android 13+ và kiểm tra thêm tương thích ngược Android 12 trên \texttt{P03}), yêu cầu người tham gia trực tiếp cài đặt \texttt{LockIn.apk} và thực hiện 6 nhiệm vụ đại diện (\texttt{T1}: Cài đặt \& đăng nhập OTP; \texttt{T2}: Tạo buổi \& mời bạn; \texttt{T3}: Nhận lời mời; \texttt{T4}: Điểm danh; \texttt{T5}: Báo kết quả \& xem Lịch sử; \texttt{T6}: Bật nhắc giờ \& Hồ sơ), sau đó điền phiếu khảo sát ẩn danh qua Google Form và phỏng vấn nhanh 3-5 phút.
 
 Trong hai ngày \textbf{22-23/12/2026}, nhóm đã thu thập được \textbf{5 phiên kiểm thử hợp lệ} (\texttt{P02} đến \texttt{P06}) trên 5 thiết bị Android thực tế khác nhau (đã lọc loại 1 phản hồi spam không hợp lệ ghi thiết bị iPhone X vốn không thể cài đặt tệp APK). Kết quả tổng hợp từ Google Form và bảng quan sát \texttt{03-observation-and-results-log}:
 \begin{itemize}
@@ -109,7 +109,7 @@ Nhóm lựa chọn kết hợp \textbf{Sentry (\texttt{@sentry/node})} cùng \te
 \rowcolor{softBlue}
 \textbf{Mục tiêu đánh giá} & \textbf{Chỉ số \& Nguồn dữ liệu} & \textbf{Lý do lựa chọn} \\
 \hline
-Độ tin cậy \& Hiệu năng kỹ thuật & Số lỗi 5xx chưa xử lý, tỷ lệ lỗi API, độ trễ phản hồi (p50/p95) từ \textbf{Sentry}; tỷ lệ gửi email thành công từ \texttt{mail\_outbox} (Query \#6). & Xác minh độ ổn định của backend Render và độ tin cậy của luồng email OTP/lời mời trong điều kiện sử dụng thật. \\
+Độ tin cậy \& Hiệu năng kỹ thuật & Số lỗi 5xx chưa xử lý, Crash Free Rate theo bản phát hành và lưu lượng trace (spans) từ \textbf{Sentry}; tỷ lệ \& độ trễ gửi email từ \texttt{mail\_outbox} (Query \#6); tỷ lệ thành công lệnh idempotent (Query \#7). & Xác minh độ ổn định của backend Render, khả năng chống trùng lặp ghi và độ tin cậy của luồng email OTP/lời mời trong điều kiện sử dụng thật. \\
 \hline
 Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), tỷ lệ nhận lời RSVP (Query \#2), tỷ lệ điểm danh \texttt{on\_time / late} (Query \#3), tỷ lệ tự báo kết quả (Query \#4), người dùng quay lại $\ge 2$ buổi (Query \#5). & Đo lường trực tiếp xem workflow cam kết có giảm tỷ lệ bỏ ngang và giúp người dùng hoàn tất vòng đời buổi học hay không. \\
 \hline
@@ -180,12 +180,12 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 
 \subsection{Đánh giá hiệu quả, Cải tiến sau kiểm thử và Lộ trình tương lai (Section 4.4)}
 
-\textbf{Tổng hợp đánh giá sản phẩm:} Ứng dụng LockIn \texttt{v1.0.0} đã đáp ứng đầy đủ mục tiêu MVP đề ra từ Assignment 1-2: 5/5 người dùng ngoài nhóm hoàn thành 100\% bộ 6 tác vụ cốt lõi không cần can thiệp kỹ thuật (Usability \textbf{4,30/5}, Reliability \textbf{4,60/5}, Usefulness \textbf{4,00/5}, Satisfaction \textbf{4,00/5}), backend đạt \textbf{0 lỗi 5xx} trên Sentry (\textbf{100\% Crash Free Rate}), gửi email thành công \textbf{98,4\%} (độ trễ TB 1,57 giây) và \textbf{100\%} lệnh ghi idempotent trả về 2xx.
+\textbf{Tổng hợp đánh giá sản phẩm:} Đối chiếu giữa phản hồi định tính của 5 người dùng ngoài nhóm (100\% hoàn thành 6 tác vụ, không phát sinh crash) và dữ liệu giám sát thực tế (0 lỗi 5xx trên Sentry, 98,4\% email gửi thành công, 100\% lệnh idempotent đạt 2xx), LockIn \texttt{v1.0.0} đã giải quyết tốt bài toán cốt lõi về cam kết giờ học cho nhóm nhỏ. Điểm nghẽn lớn nhất nằm ở ma sát ở bước nhận lời mời (email rơi Spam, thiếu push notification) hơn là lỗi tính năng lõi.
 
-\textbf{Cải tiến đã triển khai sau kiểm thử (Bản vá \texttt{v1.0.1}, \href{https://github.com/Lockin-4everyung/Lockin-FE/issues/1}{\texttt{Lockin-FE\#1}}):}
+\textbf{Cải tiến đã triển khai sau kiểm thử (Bản vá \texttt{v1.0.1}, \href{https://github.com/Lockin-4everyung/Lockin-FE/issues/1}{\texttt{Lockin-FE\#1}}, \href{https://github.com/Lockin-4everyung/Lockin-FE/pull/5}{\texttt{PR \#5}}):}
 \begin{itemize}
   \item \textbf{Vấn đề phát hiện (\texttt{P02}):} Trên màn hình \emph{Chi tiết buổi học}, khi người được mời chấp nhận lời mời, ở lần đồng bộ nền tiếp theo dòng thành viên (avatar + tên + email) bị nháy biến mất rồi mới xuất hiện lại. Nguyên nhân là trước khi nhận lời phần tử dùng \texttt{key=\{item.id\}} trong mảng \texttt{invitations}, sau khi nhận lời lại chuyển sang \texttt{key=\{member.membershipId\}} trong mảng \texttt{roster} khiến React unmount/remount, đồng thời \texttt{useQuery} chưa giữ \texttt{placeholderData}.
-  \item \textbf{Giải pháp đã triển khai:} Nhóm bổ sung hàm thuần \texttt{participantEntries()} trong \texttt{src/features/commitments/domain.ts} hợp nhất danh sách hiển thị theo khóa ổn định \texttt{membershipId} (chống trùng lặp khi chuyển trạng thái \texttt{pending $\rightarrow$ accepted}), bật \texttt{placeholderData: keepPreviousData} trong \texttt{DetailScreen.tsx} và bổ sung unit test kiểm chứng trong \texttt{domain.test.ts}.
+  \item \textbf{Giải pháp \& Kết quả kiểm chứng:} Nhóm bổ sung hàm thuần \texttt{participantEntries()} trong \texttt{src/features/commitments/domain.ts} hợp nhất danh sách hiển thị theo khóa ổn định \texttt{membershipId}, bật \texttt{placeholderData: keepPreviousData} trong \texttt{DetailScreen.tsx} và bổ sung unit test trong \texttt{domain.test.ts}. Bản vá đã được kiểm chứng tự động qua \href{https://github.com/Lockin-4everyung/Lockin-FE/actions/runs/51539244526}{Mobile CI} (7/7 suites, 41/41 tests passed trong 37 giây), hợp nhất vào \texttt{main} qua \texttt{PR \#5} (commit \texttt{743efcb}) và tự động đóng \texttt{Lockin-FE\#1}.
 \end{itemize}
 
 \textbf{Theo dõi các vấn đề tồn đọng trên GitHub Issue Tracker:} Toàn bộ phát hiện từ đợt đánh giá được ghi nhận công khai trên \texttt{Lockin-FE/issues} và liên kết vào \href{https://github.com/orgs/Lockin-4everyung/projects/1/views/1}{GitHub Project \#1} (Bảng~\ref{tab:github-issues}).
@@ -214,7 +214,7 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 
 \textbf{Ưu tiên phát triển cho các phiên bản tiếp theo:}
 \begin{enumerate}
-  \item \textbf{Ưu tiên cao (Ngắn hạn):} Bổ sung thông báo đẩy từ xa (FCM) cho lời mời mới \& thay đổi lịch; cho phép chấp nhận/từ chối lời mời trực tiếp ngay trong ứng dụng không cần qua email/dán link; thêm tác vụ cron tự động dọn bản ghi TTL hết hạn.
+  \item \textbf{Ưu tiên cao (Ngắn hạn):} Bổ sung thông báo đẩy từ xa (FCM) cho lời mời mới \& thay đổi lịch; làm nổi bật hộp thư \emph{Chờ bạn trả lời} kèm nút chấp nhận/từ chối 1 chạm ngay trên tab Lịch (giảm phụ thuộc vào email/dán link); cấu hình tên miền gửi mail riêng (SPF/DKIM/DMARC) và thêm tác vụ cron tự động dọn bản ghi TTL hết hạn.
   \item \textbf{Ưu tiên trung bình (Trung hạn):} Tích hợp \textbf{trợ lý Chatbot AI trực tiếp trong buổi học} hỗ trợ sinh viên ghi chú nhanh nội dung đang học, tự động tóm tắt kiến thức sau buổi, giải đáp thắc mắc học thuật ngắn và lưu lại bộ ghi chú gắn liền với từng mục trong tab Lịch sử (vẫn giữ nguyên nguyên tắc không có phòng chat gây nhiễu giữa người dùng); đồng thời hỗ trợ nền tảng iOS kèm Live Activity và lịch học lặp lại theo tuần.
   \item \textbf{Ưu tiên dài hạn:} Bảng thống kê cá nhân riêng tư về tỷ lệ giữ cam kết theo tháng, tùy biến giao diện cá nhân và tích hợp lịch học trường / Google Calendar.
 \end{enumerate}

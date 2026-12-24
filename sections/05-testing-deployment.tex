@@ -7,7 +7,7 @@ Nhóm áp dụng chiến lược kiểm thử đa tầng trên cả Backend và 
 \begin{enumerate}
   \item \textbf{Kiểm thử Backend (\texttt{lockin-backend}):}
   \begin{itemize}
-    \item \emph{Unit \& DI Wiring Tests (Jest):} 6 bộ test với \textbf{47/47 test case đạt}, ngưỡng tối thiểu bắt buộc $\ge 70\%$ trong CI; độ phủ thực tế đạt \textbf{93.34\% statements / 93.19\% lines / 91.56\% functions / 79.01\% branches} (các module lõi \texttt{config}, \texttt{common}, \texttt{health} đạt 100\%; \texttt{auth} đạt 98.64\%; \texttt{mail/transports} đạt 98.00\%).
+    \item \emph{Unit \& DI Wiring Tests (Jest):} 6 bộ test với \textbf{47/47 test case đạt}, ngưỡng tối thiểu bắt buộc $\ge 70\%$ trong CI; độ phủ thực tế đạt \textbf{93,34\% statements / 93,19\% lines / 91,56\% functions / 79,01\% branches} (các module lõi \texttt{config}, \texttt{common}, \texttt{health} đạt 100\%; \texttt{auth} đạt 98,64\%; \texttt{mail/transports} đạt 98,00\%).
     \item \emph{HTTP End-to-End Tests (\texttt{npm run test:e2e}):} Chạy qua HTTP server thật kết nối container \textbf{PostgreSQL 17} thật, bao phủ 14 kịch bản (\texttt{TC-01} đến \texttt{TC-14}): OTP/rate-limit, xoay vòng Refresh Token, tạo/sửa/hủy buổi học với khóa lạc quan \texttt{version}, kiểm soát quyền xem danh sách thành viên, cửa sổ điểm danh \texttt{[start - 5p, end)}, tự báo kết quả, \texttt{Idempotency-Key}, \texttt{ETag/304} và ẩn token lời mời trong log/Sentry.
     \item \emph{Production Smoke Test (\texttt{TC-15}):} Xác nhận trực tiếp trên Render production (\texttt{GET /health} 200 OK trong $\sim$73ms, gửi OTP thật tới email \texttt{@hcmut.edu.vn} qua Mailjet HTTPS và cấp JWT thành công).
   \end{itemize}
@@ -15,7 +15,7 @@ Nhóm áp dụng chiến lược kiểm thử đa tầng trên cả Backend và 
   \item \textbf{Kiểm thử Ứng dụng di động (\texttt{Lockin-FE}):}
   \begin{itemize}
     \item \emph{Phân tích tĩnh:} Kiểm tra kiểu chặt chẽ \texttt{npm run typecheck} (TypeScript 5.9 strict mode + OpenAPI schema) và \texttt{npm run lint} (ESLint 9 / Expo Lint).
-    \item \emph{Automated Unit Tests (\texttt{npm test} - Jest / \texttt{jest-expo}):} Gồm \textbf{7 bộ test với 40/40 test case đạt} (thời gian chạy \texttt{5,03 giây}, xác nhận tự động qua \href{https://github.com/Lockin-4everyung/Lockin-FE/actions/runs/51271230052}{GitHub Actions Mobile CI}): \texttt{commitments/domain.test.ts}, \texttt{schedule/domain.test.ts}, \texttt{invitations/parseInviteToken.test.ts}, \texttt{reminders/planReminder.test.ts}, \texttt{shared/api/client.test.ts}, \texttt{shared/api/mock/server.test.ts} và \texttt{shared/domain/errors.test.ts}.
+    \item \emph{Automated Unit Tests (\texttt{npm test} - Jest / \texttt{jest-expo}):} Gồm \textbf{7 bộ test với 41/41 test case đạt} (xác nhận tự động qua \href{https://github.com/Lockin-4everyung/Lockin-FE/actions/runs/51539244526}{GitHub Actions Mobile CI} trên PR \#5): \texttt{commitments/domain.test.ts}, \texttt{schedule/domain.test.ts}, \texttt{invitations/parseInviteToken.test.ts}, \texttt{reminders/planReminder.test.ts}, \texttt{shared/api/client.test.ts}, \texttt{shared/api/mock/server.test.ts} và \texttt{shared/domain/errors.test.ts}.
     \item \emph{Kiểm thử thủ công với Mock Mode \& Thiết bị Android thật:} Kiểm thử các kịch bản đồng hồ cố định (15:20, 19:28, 19:45, 21:00), mô phỏng mất mạng bằng \texttt{adb shell svc wifi/data disable}, mô phỏng độ trễ server 8 giây (\texttt{EXPO\_PUBLIC\_MOCK\_DELAY\_MS=8000}) và chạy end-to-end trên điện thoại Android thật với backend production.
   \end{itemize}
 \end{enumerate}

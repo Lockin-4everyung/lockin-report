@@ -84,7 +84,7 @@ Monitoring \& CI & Sentry (\texttt{@sentry/node}), GitHub Actions, Render, Jest 
 \rowcolor{softBlue}
 \textbf{Quyết định} & \textbf{Giải pháp triển khai} & \textbf{Lý do phù hợp với LockIn} \\
 \hline
-Chuyển từ Supabase RPC sang NestJS 11 & Tự viết REST API + Prisma 6 thay vì gọi trực tiếp Supabase Auth/RPC. & Kiểm soát trọn vẹn transaction, \texttt{Idempotency-Key}, khóa lạc quan/bi quan, gửi email ra ngoài không bị giới hạn SMTP nội bộ, đạt 93.19\% unit coverage. \\
+Chuyển từ Supabase RPC sang NestJS 11 & Tự viết REST API + Prisma 6 thay vì gọi trực tiếp Supabase Auth/RPC. & Kiểm soát trọn vẹn transaction, \texttt{Idempotency-Key}, khóa lạc quan/bi quan, gửi email ra ngoài không bị giới hạn SMTP nội bộ, đạt 93,19\% unit coverage. \\
 \hline
 Đăng nhập Email OTP không mật khẩu & Mã 6 số HMAC-SHA256 + JWT 15p + Refresh Token xoay vòng 30 ngày. & Giảm tối đa ma sát khi mời bạn mới (không cần nhớ mật khẩu hay đồng bộ danh bạ) nhưng vẫn chống đánh cắp phiên. \\
 \hline
