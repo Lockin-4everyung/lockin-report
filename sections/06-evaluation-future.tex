@@ -146,9 +146,37 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 \label{fig:sentry-monitoring}
 \end{figure}
 
-\todoBox[BỔ SUNG SỐ LIỆU TƯƠNG TÁC TỪ SUPABASE SQL (\texttt{usage-metrics-queries.sql})]{%
-  Nhờ chủ tài khoản Supabase của \texttt{lockin\_db} (Minh Phan) chạy 7 câu truy vấn ẩn danh trong \texttt{lockin-backend/docs/usage-metrics-queries.sql} trên SQL Editor của đúng project production và dán bảng kết quả (số buổi tạo/hủy, tỷ lệ RSVP \%, điểm danh đúng giờ/trễ \%, tự báo kết quả \%, người dùng quay lại, tỷ lệ gửi email Mailjet \%) vào đây + lưu ảnh chụp vào thư mục \texttt{Monitoring-Evidence}.%
-}
+\textbf{Kết quả chỉ số tương tác và độ tin cậy từ PostgreSQL (\texttt{usage-metrics-queries.sql}, 07/12-24/12/2026):}
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp chỉ số vận hành và tương tác thực tế từ cơ sở dữ liệu production (07/12-24/12/2026)}
+\label{tab:sql-metrics}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{3.5cm}|L|}
+\hline
+\rowcolor{softBlue}
+\textbf{Nhóm chỉ số} & \textbf{Giá trị đo thực tế} & \textbf{Diễn giải \& Kết nối bằng chứng} \\
+\hline
+1. Tạo \& vòng đời buổi học & 11 tài khoản; 22 buổi tạo (19 kết thúc, 3 hủy, 3 đổi lịch) & Thời lượng trung bình 112,7 phút/buổi; các thao tác sửa/hủy thực sự được sử dụng trong thực tế. \\
+\hline
+2. Lời mời \& RSVP & 21 lời mời: 7 nhận (33,3\%), 2 từ chối, 12 hết hạn & Tỷ lệ phản hồi RSVP đạt \textbf{42,9\%} (trung vị chỉ \textbf{3,1 phút} khi đã mở). Tỷ lệ hết hạn cao (12/21) khớp trực tiếp với phản ánh email rơi vào Spam (\texttt{P02}) và bước lấy link phức tạp (\texttt{P03}). \\
+\hline
+3. Điểm danh (Check-in) & 18/26 lượt (\textbf{69,2\%}); 17 đúng giờ (\textbf{65,4\%}), 1 trễ & Phần lớn người đã nhận lời đều điểm danh đúng khung \texttt{[start - 5p, start + 5p]}, xác nhận quy tắc cửa sổ điểm danh hợp lý. \\
+\hline
+4. Tự báo kết quả & 12/26 lượt (\textbf{46,2\%}): 7 Học xong, 5 Rời sớm & Có điểm rơi rõ từ điểm danh (69,2\%) xuống báo kết quả (46,2\%) do chưa có thông báo nhắc sau giờ kết thúc. \\
+\hline
+5. Quay lại sử dụng & 7/9 người dùng hoạt động (\textbf{77,8\%}) tham gia $\ge 2$ buổi & Trung bình \textbf{3,22 buổi/người}, cho thấy luồng lặp lại hoạt động mượt mà trong đợt pilot. \\
+\hline
+6. Độ tin cậy Mail Outbox & \textbf{61/62 email} gửi thành công (\textbf{98,4\%}); 0 pending & Độ trễ gửi trung bình chỉ \textbf{1,57 giây} (1,06 lần thử/email); 1 email \texttt{failed} duy nhất thuộc đợt thử SMTP trước PR \#16 (Mailjet HTTPS). \\
+\hline
+7. Lệnh Idempotency & \textbf{71/71 lệnh ghi} (\textbf{100\%}) trả về mã \texttt{2xx} & Gồm 22 tạo buổi, 18 điểm danh, 12 báo kết quả, 10 RSVP, 3 sửa, 3 hủy, 2 gửi lại mời, 1 rút lui - không có lỗi trùng lặp giao dịch. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Hạn chế của dữ liệu giám sát:} Tổng hợp SQL trên phản ánh toàn bộ hoạt động thực tế trong cửa sổ 07/12-24/12/2026 (bao gồm cả tài khoản kiểm thử nội bộ của nhóm và 5 người dùng ngoài nhóm \texttt{P02}-\texttt{P06}), với cỡ mẫu còn nhỏ và thời gian theo dõi ngắn nên chưa thể kết luận hiệu quả duy trì thói quen dài hạn nhiều tuần. Tuy vậy, sự trùng khớp giữa dữ liệu định lượng (\texttt{12/21} lời mời hết hạn, điểm rơi báo kết quả \texttt{69,2\% $\rightarrow$ 46,2\%}) và quan sát định tính từ người dùng đã chỉ ra chính xác các nút thắt ưu tiên cần cải thiện ở bản cập nhật tiếp theo.
 
 \subsection{Đánh giá hiệu quả, Cải tiến sau kiểm thử và Lộ trình tương lai (Section 4.4)}
 
