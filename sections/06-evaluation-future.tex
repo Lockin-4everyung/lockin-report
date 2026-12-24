@@ -116,13 +116,38 @@ Tương tác \& Hoàn thành cam kết & Số buổi tạo/hủy (Query \#1), t�
 \end{tabularx}
 \end{table}
 
-\todoBox[SỐ LIỆU MONITORING THỰC TẾ \& PHÂN TÍCH (SENTRY + SQL)]{%
-  Sau khi kết thúc đợt test $\ge$ 5 người, chạy \texttt{lockin-backend/docs/usage-metrics-queries.sql} trên DB production và chụp ảnh dashboard Sentry, sau đó điền vào đây:
-  \begin{enumerate}
-    \item \textbf{Số liệu kỹ thuật (Sentry \& Outbox):} Tổng số request, số lỗi 5xx, độ trễ p50/p95 (ms), tỷ lệ gửi email Mailjet thành công (\%). Chèn ảnh chụp dashboard Sentry.
-    \item \textbf{Số liệu tương tác (SQL Queries \#1-\#6):} Tổng số tài khoản test, số buổi học tạo mới, tỷ lệ RSVP (\%), tỷ lệ điểm danh đúng giờ/trễ (\%), tỷ lệ tự báo kết quả (\%).
-    \item \textbf{Diễn giải \& Hạn chế:} Giải thích nguyên nhân các điểm rơi (drop-off), độ trễ cold-start nếu có, và thừa nhận giới hạn cỡ mẫu nhỏ / thời gian pilot ngắn.
-  \end{enumerate}%
+\textbf{Kết quả giám sát kỹ thuật thực tế từ Sentry (\texttt{lockin-26.sentry.io}, cửa sổ 30 ngày, 07/12-24/12/2026):}
+\begin{itemize}
+  \item \textbf{Độ tin cậy (Errors \& Releases):} Ghi nhận \textbf{0 lỗi chưa xử lý (\texttt{Sample Count: 0})} trên toàn bộ môi trường production trong 30 ngày. Hệ thống tự động theo dõi từng bản phát hành theo commit Git (\texttt{7894039dde50}, \texttt{33d301f98d69}, \texttt{93cc515ce2cd}) với tỷ lệ phiên không lỗi (\textbf{Crash Free Rate}) đạt \textbf{100\%} (\texttt{0 crashes}, \texttt{0 new issues}).
+  \item \textbf{Lưu lượng \& Trace (Traces):} Hệ thống ghi nhận khoảng \textbf{251.000 spans} trải đều qua hai đợt chính: đợt kiểm thử tích hợp \& smoke test (07/12-14/12) và đợt phát hành v1.0.0 cùng kiểm thử người dùng thực tế (19/12-23/12, đỉnh $\sim$33K spans/3 giờ). Toàn bộ chuỗi token nhạy cảm trong URL lời mời được bộ lọc \texttt{beforeSend} ẩn thành \texttt{[REDACTED]} trước khi rời server.
+  \item \textbf{Nhận xét \& Hạn chế:} Kết hợp dữ liệu Sentry (\texttt{0} lỗi 5xx) với điểm \textbf{Reliability 4,60/5} từ 5 người dùng thật xác nhận backend Render và API vận hành ổn định. Tuy nhiên, gói Sentry miễn phí chỉ lưu mẫu trace ở mức 20\% (\texttt{tracesSampleRate = 0.2}) và chưa tách riêng số đo phía thiết bị Android (cold-start phía client vẫn phụ thuộc vào phản hồi trực tiếp từ người thử nghiệm như độ trễ OTP ở \texttt{P06}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/monitoring-sentry-traces.png}}
+  \caption{Traces 30 ngày ($\sim$251K spans hoạt động)}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/monitoring-sentry-releases.png}}
+  \caption{Releases: Crash Free Rate 100\%, 0 crashes}
+\end{subfigure}
+\par\medskip
+\begin{subfigure}[b]{0.68\textwidth}
+  \centering
+  \fboxsep=0pt\fbox{\includegraphics[width=\textwidth]{figures/monitoring-sentry-errors.png}}
+  \caption{Explore $\rightarrow$ Errors 30 ngày: 0 lỗi chưa xử lý trên production}
+\end{subfigure}
+\caption{Bằng chứng giám sát kỹ thuật thực tế từ Sentry (\texttt{lockin-26.sentry.io}, 07/12-24/12/2026)}
+\label{fig:sentry-monitoring}
+\end{figure}
+
+\todoBox[BỔ SUNG SỐ LIỆU TƯƠNG TÁC TỪ SUPABASE SQL (\texttt{usage-metrics-queries.sql})]{%
+  Nhờ chủ tài khoản Supabase của \texttt{lockin\_db} (Minh Phan) chạy 7 câu truy vấn ẩn danh trong \texttt{lockin-backend/docs/usage-metrics-queries.sql} trên SQL Editor của đúng project production và dán bảng kết quả (số buổi tạo/hủy, tỷ lệ RSVP \%, điểm danh đúng giờ/trễ \%, tự báo kết quả \%, người dùng quay lại, tỷ lệ gửi email Mailjet \%) vào đây + lưu ảnh chụp vào thư mục \texttt{Monitoring-Evidence}.%
 }
 
 \subsection{Đánh giá hiệu quả, Cải tiến sau kiểm thử và Lộ trình tương lai (Section 4.4)}
