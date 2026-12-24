@@ -1,23 +1,23 @@
 \section{Kiến trúc hệ thống và Triển khai kỹ thuật}
 \label{sec:architecture}
 
-\subsection{Sơ đồ kiến trúc tổng thể thực tế (UML 2.5)}
+\subsection{Sơ đồ kiến trúc tổng thể thực tế}
 
 Hệ thống LockIn v1.0.0 vận hành theo mô hình \textbf{Client-Server tách biệt hoàn toàn}: ứng dụng di động Android (\texttt{Lockin-FE}) giao tiếp qua HTTPS/JSON với REST API tự phát triển (\texttt{lockin-backend}) triển khai trên Render (Singapore), lưu trữ trên Supabase PostgreSQL 17, gửi email giao dịch qua Mailjet HTTPS API v3.1 và giám sát lỗi tập trung qua Sentry.
 
-Hình~\ref{fig:system-arch} trình bày \textbf{Sơ đồ triển khai (UML 2.5 Deployment Diagram)} phản ánh đúng hạ tầng production hiện tại, và Hình~\ref{fig:component-arch} trình bày \textbf{Sơ đồ thành phần (UML 2.5 Component Diagram)} mô tả tổ chức module và giao diện kết nối giữa Mobile App và Backend.
+Hình~\ref{fig:system-arch} trình bày \textbf{Sơ đồ triển khai (Deployment Diagram)} phản ánh đúng hạ tầng production hiện tại, và Hình~\ref{fig:component-arch} trình bày \textbf{Sơ đồ thành phần (Component Diagram)} mô tả tổ chức module và giao diện kết nối giữa ứng dụng di động và backend.
 
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{\input{figures/uml-deployment}}
-\caption{Sơ đồ triển khai (UML 2.5 Deployment Diagram) hệ thống LockIn v1.0.0 trên môi trường production}
+\caption{Sơ đồ triển khai (Deployment Diagram) hệ thống LockIn v1.0.0 trên môi trường production}
 \label{fig:system-arch}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{\input{figures/uml-component}}
-\caption{Sơ đồ thành phần (UML 2.5 Component Diagram) của ứng dụng di động \texttt{Lockin-FE} và dịch vụ \texttt{lockin-backend}}
+\caption{Sơ đồ thành phần (Component Diagram) của ứng dụng di động \texttt{Lockin-FE} và dịch vụ \texttt{lockin-backend}}
 \label{fig:component-arch}
 \end{figure}
 
