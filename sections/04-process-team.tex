@@ -4,7 +4,7 @@
 
 Nhóm \textbf{L02\_4everYung} tổ chức toàn bộ mã nguồn và tài liệu trong GitHub Organization \href{https://github.com/Lockin-4everyung}{\texttt{Lockin-4everyung}} gồm 4 repository tách biệt theo trách nhiệm: \texttt{lockin-mobile} (tài liệu nghiên cứu \& kế hoạch Assignment 1), \texttt{lockin-backend} (REST API \& Prisma), \texttt{Lockin-FE} (ứng dụng Android Expo/React Native) và \texttt{lockin-landing-page} (trang giới thiệu \& phát hành).
 
-Quy trình làm việc sử dụng nhánh tính năng (\emph{feature branches}), Pull Request có kiểm tra CI tự động trên \texttt{lockin-backend} (PR \#1-\#16), chuẩn hóa commit theo ngữ nghĩa (\texttt{feat:}, \texttt{fix:}, \texttt{build:}) trên \texttt{Lockin-FE} và gắn thẻ phát hành \texttt{v1.0.0} gắn liền với tệp \texttt{LockIn.apk}.
+Quy trình làm việc sử dụng nhánh tính năng (\emph{feature branches}), Pull Request có kiểm tra CI tự động trên \texttt{lockin-backend} (PR \#1-\#19), chuẩn hóa commit theo ngữ nghĩa (\texttt{feat:}, \texttt{fix:}, \texttt{build:}) trên \texttt{Lockin-FE} và gắn thẻ phát hành \texttt{v1.0.0} gắn liền với tệp \texttt{LockIn.apk}.
 
 \begin{table}[H]
 \centering
@@ -56,7 +56,7 @@ Các module API Backend, Mail Outbox \& CI/Sentry & Gemini (Antigravity) - \text
 \hline
 Triển khai Production (Render, Supabase, Mailjet, Sentry) & Không - \textbf{L0} & Không. & Tự khởi tạo dịch vụ, cấu hình biến môi trường/bí mật ngoài Git và chạy smoke test thực tế. & Minh Phan \\
 \hline
-Ứng dụng Android (\texttt{Lockin-FE}) & \todoInline{Tool} - \textbf{L2} & Hỗ trợ khung Expo Router, API client, mock server và các bộ unit test ban đầu. & Căn chỉnh toàn bộ UI/UX theo Figma (A2), kiểm thử 7 Jest suites, test máy Android thật, sửa 6 lỗi (commit \texttt{960108b}) và build APK \texttt{v1.0.0}. & Hùng \\
+Ứng dụng Android (\texttt{Lockin-FE}) & Claude Code (Anthropic) - \textbf{L2} & Hỗ trợ khung Expo Router, API client, mock server và các bộ unit test ban đầu. & Căn chỉnh toàn bộ UI/UX theo Figma (A2), kiểm thử 7 Jest suites (40/40 passed), test máy Android thật, sửa 6 lỗi (commit \texttt{960108b}) và build APK \texttt{v1.0.0}. & Hùng \\
 \hline
 Landing Page (bản cập nhật v1.0.0) \& Poster A0 & Gemini (Antigravity) - \textbf{L2} & Soạn mục hướng dẫn cài đặt, kênh phản hồi trên landing page và bố cục HTML/CSS xuất Poster A0. & Rà soát nội dung, link tải APK, mã QR, tính nhất quán thương hiệu và xuất bản GitHub Pages. & Đức Minh, Hùng \\
 \hline
@@ -66,7 +66,3 @@ Báo cáo Assignment 3 (LaTeX) & Gemini (Antigravity) - \textbf{L1} & Hỗ trợ
 \hline
 \end{tabularx}
 \end{table}
-
-\todoBox[XÁC NHẬN AI\_ASSISTANCE.MD]{%
-  Nhờ \texttt{@Hungg101} xác nhận tên công cụ AI thực tế đã dùng cho \texttt{Lockin-FE} (thay thế ô \texttt{[TODO: Tool]} ở Bảng~\ref{tab:ai-disclosure} và trong tệp \texttt{Lockin-FE/AI\_ASSISTANCE.md}) và nhờ \texttt{@minhphan-hcmut} chốt trạng thái nhánh \texttt{Hungg101/be-mobile-gaps} trong \texttt{lockin-backend/AI\_ASSISTANCE.md}.%
-}
